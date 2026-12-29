@@ -40,7 +40,7 @@ if not errorlevel 1 goto fatto
 >>override.cfg echo.
 >>override.cfg echo Apertura="*res://apertura.gd"
 :fatto
-echo Done. Start the game as always.
+echo Done. Start the game as always. In the game, F9 changes the frame rate from 30 to 240.
 pause
 exit /b 0
 :manca

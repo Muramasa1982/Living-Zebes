@@ -3,8 +3,8 @@
   "living-zebes": {
    "name": "Living Zebes",
    "author": "Muramasa1982",
-   "description": "All in one: living fog, enemy remains, a cockpit for the ship, free aim and light. Every part has its own switch. Damage and timing do not change. Keep it at the top of the list. The mod is free. Guide, video and cinematics: github.com/Muramasa1982/Living-Zebes - If you like it, a coffee is always welcome: the button is on that page.",
-   "revision": 4,
+   "description": "All in one: living fog, enemy remains, a cockpit for the ship, free aim and light. Every part has its own switch. Damage and timing do not change. Keep it at the top of the list. The mod is free. Guide, video and cinematics: github.com/Muramasa1982/Living-Zebes - If you like it, a coffee is always welcome: the button is on that page. - With the cinematics from that page, F9 sets the frame rate, 30 to 240.",
+   "revision": 5,
    "options": [
     {
      "id": "bordo",

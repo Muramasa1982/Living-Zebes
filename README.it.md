@@ -78,10 +78,11 @@ Provata sulla versione stabile **Rebirth 2.2.2**. Tieni acceso *3D EFFECTS*. Hai
 
 **La mod, direttamente dal gioco**
 
-1. Apri **MOD**, vai all'elenco dei **REPOSITORY**, scegli di aggiungerne uno e scrivi `Muramasa1982/Living-Zebes`.
-2. Installa *Living Zebes*, accendila e tienila in cima all'elenco.
+1. Apri **Mod > Repository**, scegli **Aggiungi** e scrivi `Muramasa1982/Living-Zebes`.
+2. Vai alla pagina dell'elenco delle mod, apri *Living Zebes* e installala.
+3. Nella pagina delle mod installate, accendila e tienila in cima all'elenco.
 
-Puoi anche scaricare [`Living-Zebes.zip`](../../raw/main/Downloads/Living-Zebes.zip) e importarlo con **MOD > IMPORTA**, senza estrarlo.
+Puoi anche scaricare [`Living-Zebes.zip`](../../raw/main/Downloads/Living-Zebes.zip) e importarlo dalla pagina delle mod installate, senza estrarlo.
 
 **I filmati (Windows, facoltativi)**
 
@@ -91,7 +92,9 @@ Le mod non possono toccare i filmati del gioco, quindi sono a parte.
 2. Estrailo dove c'è `SuperMetroidRebirth.exe`.
 3. Avvia `Install.bat`.
 
-Aggiungono anche la scelta da 30 a 240 FPS nelle opzioni grafiche. Per toglierli, cancella da `override.cfg` le righe che cominciano con `Cinema=`, `Fluido=`, `Sipario=` e `Apertura=`.
+**F9 cambia i fotogrammi al secondo**: 30, 60, 90, 120, 144, 165, 200 o 240 FPS. Il valore appare per un attimo e resta memorizzato. La velocità del gioco non cambia mai.
+
+Per togliere i filmati, cancella da `override.cfg` le righe che cominciano con `Cinema=`, `Fluido=`, `Sipario=` e `Apertura=`.
 
 Se il gioco rallenta, spegni prima *Luce: bagliore*, poi *Mondo: profondità*. Il finale contiene lampi intensi.
 

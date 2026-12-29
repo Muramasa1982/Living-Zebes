@@ -1,5 +1,18 @@
 # What is new
 
+## 1.2 (29 December 2026)
+
+**New**
+
+- **F9 changes the frame rate** (30, 60, 90, 120, 144, 165, 200 or 240 FPS). It is part of the cinematics download. The value shows for a moment in the corner and is remembered. Jumps, timing and damage stay the same.
+
+**Fixed**
+
+- The frame rate choice did not appear in the new menus of Rebirth 2.2.2. F9 takes its place.
+- The installation steps on this page use the names of the new menus.
+
+To update: **Mods > Installed** for the mod. For the cinematics, download the new zip and extract it over the old files.
+
 ## 1.1 (29 December 2026)
 
 **Fixed**

@@ -2,7 +2,7 @@ extends Node
 ## Fotogrammi al secondo per Super Metroid: Rebirth. Il gioco si muove sempre a 60 passi al secondo, qualunque sia il valore scelto:
 ## sopra i 60 le immagini in piu' sono calcolate fra un passo e l'altro, quindi tempi, salti e danni non cambiano.
 ## Fa anche raccogliere la memoria del gioco poco per volta: vedi _regola_memoria.
-## Si sceglie in OPZIONI > GRAFICA, sulla riga SCHERMO, con sinistra e destra. La scelta resta in fluido.cfg, accanto al gioco.
+## Si sceglie con F9 (dalla 2.2.0 il menu e' nuovo), o nelle versioni prima in OPZIONI > GRAFICA, sulla riga SCHERMO, con sinistra e destra. La scelta resta in fluido.cfg, accanto al gioco.
 
 const VALORI: Array[int] = [30, 60, 90, 120, 144, 165, 200, 240]
 const RITARDO := 0.35 ## Secondi prima che il tasto tenuto premuto ripeta, e poi fra uno scatto e l'altro.
@@ -129,6 +129,45 @@ func _trova(da: Node) -> Label:
 	return null
 
 
+## F9 passa al valore dopo, e dall'ultimo torna al primo. Il valore si legge per poco in alto a sinistra.
+func _input(tasto: InputEvent) -> void:
+	if tasto is InputEventKey and tasto.pressed and not tasto.echo and tasto.keycode == KEY_F9:
+		_scegli(VALORI[(VALORI.find(scelta) + 1) % VALORI.size()])
+		_avvisa()
+
+
+func _scegli(quale: int) -> void:
+	scelta = quale
+	var c := ConfigFile.new()
+	c.load(_file)
+	c.set_value("fluido", "fotogrammi", scelta)
+	c.save(_file)
+
+
+var avviso: Label = null
+var avviso_moto: Tween = null
+
+func _avvisa() -> void:
+	if avviso == null:
+		var piano := CanvasLayer.new()
+		piano.layer = 120
+		add_child(piano)
+		avviso = Label.new()
+		avviso.position = Vector2(12, 8)
+		avviso.add_theme_font_size_override("font_size", maxi(12, int(get_viewport().get_visible_rect().size.y / 30.0)))
+		avviso.add_theme_color_override("font_color", Color(1.0, 0.8, 0.35))
+		avviso.add_theme_color_override("font_outline_color", Color.BLACK)
+		avviso.add_theme_constant_override("outline_size", 6)
+		piano.add_child(avviso)
+	avviso.text = str(scelta) + " FPS"
+	avviso.modulate.a = 1.0
+	if avviso_moto != null:
+		avviso_moto.kill()
+	avviso_moto = create_tween()
+	avviso_moto.tween_interval(1.4)
+	avviso_moto.tween_property(avviso, "modulate:a", 0.0, 0.4)
+
+
 func _verso() -> int:
 	var v := 0
 	if Input.is_key_pressed(KEY_LEFT):
@@ -168,11 +207,7 @@ func _menu(delta: float) -> void:
 		tenuto = 0.0 if v != verso_prima else RITARDO - SCATTO
 		var i := clampi(VALORI.find(scelta) + v, 0, VALORI.size() - 1)
 		if VALORI[i] != scelta:
-			scelta = VALORI[i]
-			var c := ConfigFile.new()
-			c.load(_file)
-			c.set_value("fluido", "fotogrammi", scelta)
-			c.save(_file)
+			_scegli(VALORI[i])
 	else:
 		tenuto += delta
 	verso_prima = v
