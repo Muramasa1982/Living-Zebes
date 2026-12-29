@@ -6,9 +6,9 @@
 
 🇬🇧 [Read in English](README.md)
 
-[![Guarda lo spot di 53 secondi](images/trailer.gif)](Downloads/Living-Zebes-Spot.mp4)
+[![Guarda lo spot di 53 secondi](images/trailer.gif)](https://cdn.jsdelivr.net/gh/Muramasa1982/Living-Zebes@main/Downloads/Living-Zebes-Spot.mp4)
 
-**[Guarda lo spot con l'audio (53 secondi)](Downloads/Living-Zebes-Spot.mp4)**  |  [Novità](CHANGELOG.md)
+**[Guarda lo spot con l'audio (53 secondi)](https://cdn.jsdelivr.net/gh/Muramasa1982/Living-Zebes@main/Downloads/Living-Zebes-Spot.mp4)**  |  [Novità](CHANGELOG.md)
 
 ## Perché l'ho fatta
 

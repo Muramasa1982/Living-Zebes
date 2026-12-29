@@ -6,9 +6,9 @@
 
 🇮🇹 [Leggi in italiano](README.it.md)
 
-[![Watch the 53-second trailer](images/trailer.gif)](Downloads/Living-Zebes-Spot.mp4)
+[![Watch the 53-second trailer](images/trailer.gif)](https://cdn.jsdelivr.net/gh/Muramasa1982/Living-Zebes@main/Downloads/Living-Zebes-Spot.mp4)
 
-**[Watch the trailer with sound (53 seconds)](Downloads/Living-Zebes-Spot.mp4)**  |  [What is new](CHANGELOG.md)
+**[Watch the trailer with sound (53 seconds)](https://cdn.jsdelivr.net/gh/Muramasa1982/Living-Zebes@main/Downloads/Living-Zebes-Spot.mp4)**  |  [What is new](CHANGELOG.md)
 
 ## Why I made it
 
