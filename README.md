@@ -69,6 +69,10 @@ Left, the game as it is. Right, the same scene with the mod. Watch the line move
 
 The closer the camera gets, the more the drawing gains: finer pixels, more shape, more movement. Left, version 1.2. Right, version 1.3.
 
+<img src="images/slide-bosses.gif" alt="Kraid, Draygon, Torizo" width="100%">
+
+**[Watch all ten bosses, before and after (44 seconds, with sound)](../../raw/main/Downloads/Living-Zebes-1.3-Bosses.mp4)**
+
 ![Meeting Mother Brain: before and after](images/motherbrain.jpg)
 
 **The end of Zebes (spoiler)**

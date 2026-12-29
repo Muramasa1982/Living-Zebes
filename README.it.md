@@ -69,6 +69,10 @@ A sinistra il gioco com'è, a destra la stessa scena con la mod. Guarda la linea
 
 Più la scena si avvicina, più il disegno guadagna: punti più fini, più forma, più movimento. A sinistra la versione 1.2, a destra la 1.3.
 
+<img src="images/slide-bosses.gif" alt="Kraid, Draygon, Torizo" width="100%">
+
+**[Guarda tutti e dieci i boss, prima e dopo (44 secondi, con audio)](../../raw/main/Downloads/Living-Zebes-1.3-Bosses.mp4)**
+
 ![L'incontro con Mother Brain: prima e dopo](images/motherbrain.jpg)
 
 **La fine di Zebes (spoiler)**
