@@ -8,6 +8,10 @@
 - This page has four before and after animations with a sliding line.
 - My own work now has a license: [CC BY-NC 4.0](LICENSE). Reuse it with credit, but do not sell it.
 
+**Tested**
+
+- Six scenes played on the new stable release, **Rebirth 2.2.3** (on Linux). Nothing had to change: if you have 1.2, you are up to date.
+
 **Fixed**
 
 - The frame rate choice did not appear in the new menus of Rebirth 2.2.2. F9 takes its place.

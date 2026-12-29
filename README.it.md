@@ -85,7 +85,7 @@ Ogni parte si accende e si spegne nella pagina MOD.
 
 ## Installazione
 
-Provata sulla versione stabile **Rebirth 2.2.2**. Tieni acceso *3D EFFECTS*. Hai trovato un problema o hai un'idea? [Scrivimi qui](../../issues/new/choose).
+Provata sulla versione stabile **Rebirth 2.2.3**. Tieni acceso *3D EFFECTS*. Hai trovato un problema o hai un'idea? [Scrivimi qui](../../issues/new/choose).
 
 **La mod, direttamente dal gioco**
 
