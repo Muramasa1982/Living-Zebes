@@ -34,25 +34,25 @@ Left, the game as it is. Right, the same scene with the mod. Watch the line move
 
 **The flight to Zebes**
 
-![The flight to Zebes, with a sliding line](images/slide-flight.gif)
+<img src="images/slide-flight.gif" alt="The flight to Zebes, with a sliding line" width="100%">
 
 ![The flight to Zebes: before and after](images/flight.jpg)
 
 **Landing in the rain**
 
-![Landing in the rain, with a sliding line](images/slide-landing.gif)
+<img src="images/slide-landing.gif" alt="Landing in the rain, with a sliding line" width="100%">
 
 ![Landing in the rain: before and after](images/landing.jpg)
 
 **Living fog**
 
-![Living fog, with a sliding line](images/slide-fog.gif)
+<img src="images/slide-fog.gif" alt="Living fog, with a sliding line" width="100%">
 
 ![Living fog: before and after](images/fog.jpg)
 
 **Enemies, light and mist**
 
-![Enemies, light and mist, with a sliding line](images/slide-enemies.gif)
+<img src="images/slide-enemies.gif" alt="Enemies, light and mist, with a sliding line" width="100%">
 
 ![Enemies, light and mist: before and after](images/enemies.jpg)
 

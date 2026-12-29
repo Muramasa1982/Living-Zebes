@@ -34,25 +34,25 @@ A sinistra il gioco com'è, a destra la stessa scena con la mod. Guarda la linea
 
 **Il volo verso Zebes**
 
-![Il volo verso Zebes, con la linea che si muove](images/slide-flight.gif)
+<img src="images/slide-flight.gif" alt="Il volo verso Zebes, con la linea che si muove" width="100%">
 
 ![Il volo verso Zebes: prima e dopo](images/flight.jpg)
 
 **L'atterraggio sotto la pioggia**
 
-![L'atterraggio sotto la pioggia, con la linea che si muove](images/slide-landing.gif)
+<img src="images/slide-landing.gif" alt="L'atterraggio sotto la pioggia, con la linea che si muove" width="100%">
 
 ![L'atterraggio sotto la pioggia: prima e dopo](images/landing.jpg)
 
 **La nebbia viva**
 
-![La nebbia viva, con la linea che si muove](images/slide-fog.gif)
+<img src="images/slide-fog.gif" alt="La nebbia viva, con la linea che si muove" width="100%">
 
 ![La nebbia viva: prima e dopo](images/fog.jpg)
 
 **Nemici, luci e foschia**
 
-![Nemici, luci e foschia, con la linea che si muove](images/slide-enemies.gif)
+<img src="images/slide-enemies.gif" alt="Nemici, luci e foschia, con la linea che si muove" width="100%">
 
 ![Nemici, luci e foschia: prima e dopo](images/enemies.jpg)
 
