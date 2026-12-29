@@ -7,6 +7,7 @@
 - **Boss introductions no longer turn blocky up close.** The drawing now has several levels: the closer the camera gets, the finer the pixels, the clearer the shapes and the smoother the movement. It stays pixel art, with no blur.
 - Mother Brain has real folds, and her cables are ringed hoses that sway and light up with her heartbeat.
 - Kraid, Draygon, Crocomire, Botwoon and the two Torizos have skin, stone, scales or metal of their own when seen from near.
+- The missile in the golden Torizo's introduction is refined too (added to the download at 20:00).
 
 Nothing changes in the fights. No game picture is in the download: everything is worked out from your own copy while you play.
 

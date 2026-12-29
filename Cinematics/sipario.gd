@@ -8,7 +8,7 @@ const TERRA := 214.0
 ## Di che cosa e' fatto ognuno, per la grana che compare da vicino: 1 pelle, 2 pietra, 3 cervello, 4 metallo, 5 squame.
 const GRANA := {"torizo": 2, "spore": 1, "kraid": 5, "crocomire": 1, "phantoon": 1, "botwoon": 6, "draygon": 5, "dorato": 4, "ridley": 1, "cervello": 3}
 const BATTITI := [0.8, 1.7, 2.6, 3.5, 4.4, 5.3, 6.2, 7.1, 8.0, 8.9, 9.8, 10.7]
-const MACCHINE := ["vetro", "tubo", "missile", "preso"]
+const MACCHINE := ["vetro", "tubo"]
 var FINE: Shader = null
 var fini: ShaderMaterial = null
 var pieghe: ImageTexture = null
@@ -109,7 +109,7 @@ func _foglio() -> void:
 
 ## Il colore di un disegno mostrato `z` volte piu' grande: l'alfa oltre 8 dice allo shader di rifinirlo.
 func _vicino(colore: Color, z: float, k := "") -> Color:
-	return Color(colore.r, colore.g, colore.b, colore.a + (24.0 if k == "vasca" else 16.0 if k in MACCHINE else 8.0)) if fini != null and z > 1.2 else colore
+	return Color(colore.r, colore.g, colore.b, colore.a + (24.0 if k in ["vasca", "missile", "preso"] else 16.0 if k in MACCHINE else 8.0)) if fini != null and z > 1.2 else colore
 
 
 ## Quanto si muove la carne da vicino. I due Torizo sono statue finche' non si svegliano; le ombre di Ridley ondeggiano gia' da se'.
