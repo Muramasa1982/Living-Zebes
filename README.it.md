@@ -54,13 +54,13 @@ Fatta per Rebirth **2.2.0-unstable.21**, con *3D EFFECTS* acceso.
 1. Apri **MOD**, vai all'elenco dei **REPOSITORY**, scegli di aggiungerne uno e scrivi `Muramasa1982/Living-Zebes`.
 2. Installa *Living Zebes*, accendila e tienila in cima all'elenco.
 
-Puoi anche scaricare `Living-Zebes.zip` da [Releases](../../releases) e importarlo con **MOD > IMPORTA**, senza estrarlo.
+Puoi anche scaricare [`Living-Zebes.zip`](../../raw/main/Downloads/Living-Zebes.zip) e importarlo con **MOD > IMPORTA**, senza estrarlo.
 
 **I filmati (Windows, facoltativi)**
 
 Le mod non possono toccare i filmati del gioco, quindi sono a parte.
 
-1. Chiudi il gioco e scarica `Living-Zebes-Cinematics.zip` da [Releases](../../releases).
+1. Chiudi il gioco e scarica [`Living-Zebes-Cinematics.zip`](../../raw/main/Downloads/Living-Zebes-Cinematics.zip).
 2. Estrailo dove c'è `SuperMetroidRebirth.exe`.
 3. Avvia `Install.bat`.
 

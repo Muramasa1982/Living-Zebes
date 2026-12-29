@@ -54,13 +54,13 @@ Made for Rebirth **2.2.0-unstable.21**, with *3D EFFECTS* on.
 1. Open **MODS**, go to **REPOSITORIES**, choose **ADD REPOSITORY** and type `Muramasa1982/Living-Zebes`.
 2. Install *Living Zebes*, switch it on and keep it at the top of the list.
 
-You can also download `Living-Zebes.zip` from [Releases](../../releases) and use **MODS > IMPORT**. Do not extract it.
+You can also download [`Living-Zebes.zip`](../../raw/main/Downloads/Living-Zebes.zip) and use **MODS > IMPORT**. Do not extract it.
 
 **The cinematics (Windows, optional)**
 
 The game's mods cannot reach its films, so these are a separate download.
 
-1. Close the game. Download `Living-Zebes-Cinematics.zip` from [Releases](../../releases).
+1. Close the game. Download [`Living-Zebes-Cinematics.zip`](../../raw/main/Downloads/Living-Zebes-Cinematics.zip).
 2. Extract it where `SuperMetroidRebirth.exe` is.
 3. Run `Install.bat`.
 
