@@ -207,4 +207,32 @@ function Nebbia.draw(self: any)
 	end
 end
 
+
+-- As the title's demos begin, the game sets this mod's files aside while the room still shows this look: it then goes dark until the next room.
+local function told(self: any, ok: boolean, ...: any): ...any
+	if ok then
+		return ...
+	end
+	local wrong = (...)
+	if string.find(tostring(wrong), "does not exist in the assets", 1, true) == nil then
+		error(wrong, 0)
+	end
+	self.set_aside = true
+	return
+end
+
+local function quiet(f: any): any
+	return function(self: any, ...: any): ...any
+		if self.set_aside then
+			return
+		end
+		return told(self, pcall(f, self, ...))
+	end
+end
+Nebbia.on_cue = quiet(Nebbia.on_cue)
+Nebbia.on_enemy_died = quiet(Nebbia.on_enemy_died)
+Nebbia.on_player_landed = quiet(Nebbia.on_player_landed)
+Nebbia.step = quiet(Nebbia.step)
+Nebbia.draw = quiet(Nebbia.draw)
+
 return Nebbia

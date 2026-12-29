@@ -93,4 +93,30 @@ function Atmosfera.step(self: any)
 	end
 end
 
+
+-- As the title's demos begin, the game sets this mod's files aside while the room still shows this look: it then goes dark until the next room.
+local function told(self: any, ok: boolean, ...: any): ...any
+	if ok then
+		return ...
+	end
+	local wrong = (...)
+	if string.find(tostring(wrong), "does not exist in the assets", 1, true) == nil then
+		error(wrong, 0)
+	end
+	self.set_aside = true
+	return
+end
+
+local function quiet(f: any): any
+	return function(self: any, ...: any): ...any
+		if self.set_aside then
+			return
+		end
+		return told(self, pcall(f, self, ...))
+	end
+end
+Atmosfera.on_cue = quiet(Atmosfera.on_cue)
+Atmosfera.draw = quiet(Atmosfera.draw)
+Atmosfera.step = quiet(Atmosfera.step)
+
 return Atmosfera

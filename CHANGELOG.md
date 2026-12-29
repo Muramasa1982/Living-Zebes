@@ -1,5 +1,19 @@
 # What is new
 
+## 1.3.1 (29 December 2026)
+
+**Fixed**
+
+- **The game stopped with "A Mod Stopped the Game: pens.crepe has no value named depth".** It happened when the title screen was left alone until its demo began, or with *TAS SYNC* on. Thanks to Collinity for telling me!
+
+While the demo plays, or with *TAS SYNC* on, some of the mod's effects now rest. In normal play nothing changes: same look, same timing, same damage.
+
+**Tested**
+
+- The title's demos and *TAS SYNC* on the stable releases 2.2.2, 2.2.3 and **2.2.6** (on Linux), and the usual test scenes on 2.2.6.
+
+**To update: Mods > Installed**, or download the new mod zip. The cinematics are the same as in 1.3.
+
 ## 1.3 (29 December 2026)
 
 **New**

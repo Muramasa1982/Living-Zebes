@@ -454,4 +454,32 @@ function Hd.draw(self: any)
 	end
 end
 
+
+-- As the title's demos begin, the game sets this mod's files aside while the room still shows this look: it then goes dark until the next room.
+local function told(self: any, ok: boolean, ...: any): ...any
+	if ok then
+		return ...
+	end
+	local wrong = (...)
+	if string.find(tostring(wrong), "does not exist in the assets", 1, true) == nil then
+		error(wrong, 0)
+	end
+	self.set_aside = true
+	return
+end
+
+local function quiet(f: any): any
+	return function(self: any, ...: any): ...any
+		if self.set_aside then
+			return
+		end
+		return told(self, pcall(f, self, ...))
+	end
+end
+Hd.on_cue = quiet(Hd.on_cue)
+Hd.on_enemy_died = quiet(Hd.on_enemy_died)
+Hd.draw_liquid = quiet(Hd.draw_liquid)
+Hd.step = quiet(Hd.step)
+Hd.draw = quiet(Hd.draw)
+
 return Hd

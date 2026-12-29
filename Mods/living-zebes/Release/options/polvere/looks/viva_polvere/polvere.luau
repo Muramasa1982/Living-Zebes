@@ -24,4 +24,29 @@ function Polvere.on_player_wall_jumped(self: any, x: number, y: number, _jump: a
 	puff(self, x, y - 8, 7, 0, 0.8)
 end
 
+
+-- As the title's demos begin, the game sets this mod's files aside while the room still shows this look: it then goes dark until the next room.
+local function told(self: any, ok: boolean, ...: any): ...any
+	if ok then
+		return ...
+	end
+	local wrong = (...)
+	if string.find(tostring(wrong), "does not exist in the assets", 1, true) == nil then
+		error(wrong, 0)
+	end
+	self.set_aside = true
+	return
+end
+
+local function quiet(f: any): any
+	return function(self: any, ...: any): ...any
+		if self.set_aside then
+			return
+		end
+		return told(self, pcall(f, self, ...))
+	end
+end
+Polvere.on_player_landed = quiet(Polvere.on_player_landed)
+Polvere.on_player_wall_jumped = quiet(Polvere.on_player_wall_jumped)
+
 return Polvere
