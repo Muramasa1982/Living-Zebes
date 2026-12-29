@@ -119,6 +119,14 @@ A [@MrJackSpade](https://github.com/MrJackSpade) e a chi ha creato [Super Metroi
 
 Ho realizzato questa mod con l'aiuto dell'intelligenza artificiale (Claude) per codice, effetti e traduzioni.
 
+## Licenza
+
+Copyright © 2026 Enzo (Muramasa1982).
+
+Il mio lavoro in questa pagina (codice, shader, grafica originale, suoni e testi) è sotto licenza [CC BY-NC 4.0](LICENSE). Puoi usarlo, modificarlo e condividerlo se **citi "Living Zebes di Muramasa1982" con un link a questa pagina** e dici che cosa hai cambiato. **Non puoi venderlo né usarlo a scopo commerciale.** Per un uso commerciale, [chiedimelo prima](https://github.com/Muramasa1982/Living-Zebes/issues).
+
+La licenza non copre ciò che appartiene a Nintendo o a Super Metroid: Rebirth, compreso quello che si vede nelle immagini e nello spot. Su quello non posso dare permessi.
+
 ---
 
 Lavoro amatoriale non ufficiale, non affiliato, approvato o sponsorizzato da Nintendo. Metroid e Super Metroid sono marchi di Nintendo. Le donazioni sostengono solo il mio lavoro e i miei strumenti: non sono il pagamento del gioco né di una sua parte.

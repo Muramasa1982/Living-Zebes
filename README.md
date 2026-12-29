@@ -119,6 +119,14 @@ To [@MrJackSpade](https://github.com/MrJackSpade) and everyone behind [Super Met
 
 I made this mod with the help of AI (Claude) for code, effects and translations.
 
+## License
+
+Copyright © 2026 Enzo (Muramasa1982).
+
+My own work in this repository (code, shaders, original art, sounds and texts) is under [CC BY-NC 4.0](LICENSE). You may use, change and share it if you **credit "Living Zebes by Muramasa1982" with a link to this page** and say what you changed. **You may not sell it or use it commercially.** For a commercial use, [ask me first](https://github.com/Muramasa1982/Living-Zebes/issues).
+
+The license does not cover anything that belongs to Nintendo or to Super Metroid: Rebirth, including what appears in the pictures and the trailer. I cannot give permission for those.
+
 ---
 
 Unofficial fan work, not affiliated with, endorsed or sponsored by Nintendo. Metroid and Super Metroid are trademarks of Nintendo. Donations support my work and my tools only; they are not a payment for the game or any part of it.

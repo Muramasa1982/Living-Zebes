@@ -6,6 +6,7 @@
 
 - **F9 changes the frame rate** (30, 60, 90, 120, 144, 165, 200 or 240 FPS). It is part of the cinematics download. The value shows for a moment in the corner and is remembered. Jumps, timing and damage stay the same.
 - This page has four before and after animations with a sliding line.
+- My own work now has a license: [CC BY-NC 4.0](LICENSE). Reuse it with credit, but do not sell it.
 
 **Fixed**
 
