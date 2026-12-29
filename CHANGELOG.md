@@ -1,5 +1,17 @@
 # What is new
 
+## 1.3 (29 December 2026)
+
+**New**
+
+- **Boss introductions no longer turn blocky up close.** The drawing now has several levels: the closer the camera gets, the finer the pixels, the clearer the shapes and the smoother the movement. It stays pixel art, with no blur.
+- Mother Brain has real folds, and her cables are ringed hoses that sway and light up with her heartbeat.
+- Kraid, Draygon, Crocomire, Botwoon and the two Torizos have skin, stone, scales or metal of their own when seen from near.
+
+Nothing changes in the fights. No game picture is in the download: everything is worked out from your own copy while you play.
+
+The mod itself is the same as 1.2. **To update, download the new cinematics zip and extract it over the old files.** There is no need to run `Install.bat` again.
+
 ## 1.2 (29 December 2026)
 
 **New**

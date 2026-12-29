@@ -9,6 +9,8 @@ if not exist "SuperMetroidRebirth.exe" (
 if not exist "fluido.gd" goto manca
 if not exist "cinema.gd" goto manca
 if not exist "sipario.gd" goto manca
+if not exist "dettaglio.gdshader" goto manca
+if not exist "pieghe.png" goto manca
 if not exist "apertura.gd" goto manca
 if not exist "boss\boss.json" goto manca
 if not exist "film\film.json" goto manca

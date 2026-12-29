@@ -5,6 +5,13 @@ extends "res://telone.gd"
 ## Per spegnerle: un file vuoto di nome "senza-boss.txt" accanto al gioco.
 
 const TERRA := 214.0
+## Di che cosa e' fatto ognuno, per la grana che compare da vicino: 1 pelle, 2 pietra, 3 cervello, 4 metallo, 5 squame.
+const GRANA := {"torizo": 2, "spore": 1, "kraid": 5, "crocomire": 1, "phantoon": 1, "botwoon": 6, "draygon": 5, "dorato": 4, "ridley": 1, "cervello": 3}
+const BATTITI := [0.8, 1.7, 2.6, 3.5, 4.4, 5.3, 6.2, 7.1, 8.0, 8.9, 9.8, 10.7]
+const MACCHINE := ["vetro", "tubo", "missile", "preso"]
+var FINE: Shader = null
+var fini: ShaderMaterial = null
+var pieghe: ImageTexture = null
 var dura := 12.0
 var c0 := Transform2D.IDENTITY
 
@@ -36,6 +43,8 @@ func _prepara(b) -> bool:
 		if b.has("colori") and k.begins_with("passo"):
 			_ricolora(i, b.colori, int(k.trim_prefix("passo")))
 		disegni[k] = ImageTexture.create_from_image(i)
+		if k == "vetro":
+			disegni["vasca"] = ImageTexture.create_from_image(_senza_cavi(i))
 		if b.get("sagome", []).has(k):
 			var s: Image = i.duplicate()
 			s.adjust_bcs(1000.0, 1.0, 0.0)
@@ -45,6 +54,17 @@ func _prepara(b) -> bool:
 			g.adjust_bcs(0.92, 0.95, 0.0)
 			disegni[k + "_pietra"] = ImageTexture.create_from_image(g)
 	return true
+
+
+## La vasca senza i suoi cavi: da vicino si ridisegnano uno per uno (vedi _cavo).
+func _senza_cavi(i: Image) -> Image:
+	var v: Image = i.duplicate()
+	for y in v.get_height():
+		for x in v.get_width():
+			var c := v.get_pixel(x, y)
+			if c.a > 0.5 and absf(c.r - c.b) < 0.02 and absf(c.r - c.g) < 0.02 and (x < 25 or x > 38):
+				v.set_pixel(x, y, Color(0, 0, 0, 0))
+	return v
 
 
 ## Certi boss nel gioco cambiano colori rispetto al disegno: qui prendono quelli veri. Solo il pezzo che si vede.
@@ -58,6 +78,50 @@ func _ricolora(i: Image, colori: Dictionary, passo: int) -> void:
 			var c := i.get_pixel(x, y).to_rgba32()
 			if cambia.has(c):
 				i.set_pixel(x, y, cambia[c])
+
+
+## Senza i due file le presentazioni si vedono come prima, con i disegni a grandi quadretti.
+func _leggi_fine() -> void:
+	var testo := FileAccess.get_file_as_string("res://dettaglio.gdshader")
+	var i := Image.new()
+	if testo == "" or i.load_png_from_buffer(FileAccess.get_file_as_bytes("res://pieghe.png")) != OK:
+		return
+	pieghe = ImageTexture.create_from_image(i)
+	FINE = Shader.new()
+	FINE.code = testo
+
+
+## Dove si disegna, con cio' che rifinisce i disegni quando ci si avvicina (dettaglio.gdshader).
+func _foglio() -> void:
+	figura = Node2D.new()
+	figura.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	figura.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	figura.draw.connect(_disegna)
+	fini = null
+	if FINE == null:
+		_leggi_fine()
+	if FINE != null:
+		fini = ShaderMaterial.new()
+		fini.shader = FINE
+		fini.set_shader_parameter("pieghe", pieghe)
+		figura.material = fini
+
+
+## Il colore di un disegno mostrato `z` volte piu' grande: l'alfa oltre 8 dice allo shader di rifinirlo.
+func _vicino(colore: Color, z: float, k := "") -> Color:
+	return Color(colore.r, colore.g, colore.b, colore.a + (24.0 if k == "vasca" else 16.0 if k in MACCHINE else 8.0)) if fini != null and z > 1.2 else colore
+
+
+## Quanto si muove la carne da vicino. I due Torizo sono statue finche' non si svegliano; le ombre di Ridley ondeggiano gia' da se'.
+func _vivo() -> float:
+	match boss.scena:
+		"torizo":
+			return 0.8 * _e(6.2, 6.8)
+		"dorato":
+			return 0.7 * _e(4.8, 5.4)
+		"phantoon", "ridley":
+			return 0.0
+	return 1.0
 
 
 ## Per provarle da sole, fuori dal gioco.
@@ -97,10 +161,7 @@ func _apre(b) -> void:
 	ciclo.process_mode = Node.PROCESS_MODE_DISABLED
 	tela = CanvasLayer.new()
 	tela.layer = 120
-	figura = Node2D.new()
-	figura.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	figura.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-	figura.draw.connect(_disegna)
+	_foglio()
 	tela.add_child(figura)
 	add_child(tela)
 
@@ -149,7 +210,7 @@ func _im(k: String, dove: Vector2, z := 1.0, colore := Color.WHITE, pezzo := Rec
 	var su := Rect2(dove.round(), pezzo.size * z)
 	if girato:
 		su = Rect2(su.position + Vector2(su.size.x, 0), Vector2(-su.size.x, su.size.y))
-	figura.draw_texture_rect_region(d, su, pezzo, colore)
+	figura.draw_texture_rect_region(d, su, pezzo, _vicino(colore, z, k))
 
 
 ## Lo stesso, riga per riga: ogni riga scivola di lato, come facevano le onde sul Super Nintendo.
@@ -159,6 +220,7 @@ func _onda(k: String, dove: Vector2, z: float, colore: Color, ampia: float, lung
 		return
 	if pezzo.size == Vector2.ZERO:
 		pezzo = Rect2(Vector2.ZERO, d.get_size())
+	colore = _vicino(colore, z)
 	var r := 0
 	while r < int(pezzo.size.y):
 		var x := roundf(sin(float(r) / lunga * TAU + tempo * corre) * ampia)
@@ -167,21 +229,22 @@ func _onda(k: String, dove: Vector2, z: float, colore: Color, ampia: float, lung
 
 
 func _parete(k: String, dx: float, dy: float, luce: Color, z := 1.0) -> void:
-	figura.draw_texture_rect_region(disegni[k], Rect2(-8, -8, 444, 256), Rect2(dx, dy, 444.0 / z, 256.0 / z), luce)
+	figura.draw_texture_rect_region(disegni[k], Rect2(-8, -8, 444, 256), Rect2(dx, dy, 444.0 / z, 256.0 / z), _vicino(luce, z, "tubo"))
 
 
 func _fascia(y: float, alta: float, colore: Color, dal_basso := true) -> void:
-	var passi := 9
+	var passi := 27
 	for i in passi:
 		var h := alta * float(i + 1) / float(passi)
 		figura.draw_rect(Rect2(-40, y - h if dal_basso else y, 520, h), Color(colore.r, colore.g, colore.b, colore.a / float(passi) * 1.7))
 
 
 func _angoli(quanto: float) -> void:
-	for k in 7:
-		var a := 0.12 * quanto
-		figura.draw_rect(Rect2(-10, -10, 78 - k * 11, 260), Color(0, 0, 0, a))
-		figura.draw_rect(Rect2(437 - (78 - k * 11), -10, 78 - k * 11, 260), Color(0, 0, 0, a))
+	for k in 28:
+		var a := 1.0 - pow(1.0 - 0.12 * quanto, 0.25)
+		var largo := 78.0 - k * 2.75
+		figura.draw_rect(Rect2(-10, -10, largo, 260), Color(0, 0, 0, a))
+		figura.draw_rect(Rect2(437 - largo, -10, largo, 260), Color(0, 0, 0, a))
 
 
 func _lampo(quando: float, colore := Color.WHITE, svelto := 6.0, forte := 0.6) -> void:
@@ -276,6 +339,12 @@ func _disegna() -> void:
 	var s := maxf(schermo.x / 427.0, schermo.y / 240.0)
 	c0 = Transform2D(0.0, Vector2(s, s), 0.0, (schermo - Vector2(427.0, 240.0) * s) * 0.5)
 	base = c0
+	if fini != null:
+		fini.set_shader_parameter("scala", s)
+		fini.set_shader_parameter("grana", GRANA.get(boss.scena, 1))
+		fini.set_shader_parameter("ora", tempo)
+		fini.set_shader_parameter("vivo", _vivo())
+		fini.set_shader_parameter("batte", _colpi(BATTITI, 1.0, 0.7) if boss.scena == "cervello" else 0.0)
 	figura.modulate.a = 1.0
 	figura.draw_set_transform_matrix(c0)
 	# Alla fine, o saltando, resta solo il nero, che si scioglie sul gioco.
@@ -773,9 +842,49 @@ func _scena_ridley() -> void:
 
 # ---------------------------------------------------------------- Mother Brain: il battito dentro le macchine
 
+## I cavi che la tengono, nei punti del disegno della vasca: due per angolo, quello vicino a lei e quello di fuori.
+const CAVI := [[Vector2(24.5, 1), Vector2(22.6, 9), Vector2(22.8, 17), Vector2(23.6, 24)], [Vector2(20.5, 1), Vector2(17.4, 7), Vector2(16.2, 13), Vector2(16.6, 18)]]
+
+## Un cavo ad anelli, che ondeggia appena nel liquido e a ogni battito lascia passare un po' di luce.
+func _cavo(punti: Array, c: Vector2, vz: float, sopra: bool, destra: bool, numero: int, batte: float) -> void:
+	var anelli := 11 if punti == CAVI[0] else 8
+	var alto := ceilf(absf(punti[3].y - punti[0].y) * vz / anelli)
+	for i in anelli:
+		var k := (i + 0.5) / anelli
+		var a: Vector2 = punti[0].lerp(punti[1], k)
+		var b: Vector2 = punti[1].lerp(punti[2], k)
+		var d: Vector2 = punti[2].lerp(punti[3], k)
+		var p := a.lerp(b, k).lerp(b.lerp(d, k), k)
+		p.x += sin(tempo * 1.3 + numero * 1.9 + k * 2.4) * 0.55 * k * k
+		if destra:
+			p.x = 63.6 - p.x
+		if not sopra:
+			p.y = 63.4 - p.y
+		var q := (c + (p - Vector2(32, 32)) * vz).round()
+		var l := roundf(vz * (1.45 if i < anelli - 1 else 1.1))
+		var y := q.y - roundf(alto * 0.5)
+		# Il solco, e poi l'anello: scuro ai bordi, chiaro dove batte la luce.
+		figura.draw_rect(Rect2(q.x - l + 2, y, l * 2 - 3, alto), Color(0.03, 0.03, 0.04))
+		var h := maxf(alto - 2.0, 2.0)
+		figura.draw_rect(Rect2(q.x - l, y + 1, l * 2 + 1, h), Color(0.09, 0.09, 0.11))
+		figura.draw_rect(Rect2(q.x - l + 1, y + 1, l * 2 - 2, h), Color(0.22, 0.22, 0.25))
+		figura.draw_rect(Rect2(q.x - l + 2, y + 1, roundf(l * 1.1), h), Color(0.38, 0.38, 0.42))
+		figura.draw_rect(Rect2(q.x - l + 3, y + 1, roundf(l * 0.55), h), Color(0.60, 0.60, 0.64))
+		figura.draw_rect(Rect2(q.x - l + 3, y + 1, roundf(l * 0.55), 1), Color(0.86, 0.87, 0.92))
+		figura.draw_rect(Rect2(q.x - l + 1, y + h, l * 2 - 2, 1), Color(0.07, 0.07, 0.09))
+		if i == anelli - 1:
+			# La punta che entra in lei.
+			var verso := 1.0 if sopra else -1.0
+			for r in int(vz * 1.2):
+				var m := maxf(l - 1.0 - r * 0.7, 1.0)
+				figura.draw_rect(Rect2(q.x - m, q.y + verso * (alto * 0.5 + r), m * 2, 1), Color(0.30, 0.30, 0.34))
+				figura.draw_rect(Rect2(q.x - m, q.y + verso * (alto * 0.5 + r), 1, 1), Color(0.75, 0.75, 0.8))
+		if batte > 0.02:
+			figura.draw_rect(Rect2(q.x - l, y + 1, l * 2 + 1, h), Color(1.0, 0.12, 0.1, 0.30 * batte * (0.4 + 0.6 * k)))
+
+
 func _scena_cervello() -> void:
-	var battiti := [0.8, 1.7, 2.6, 3.5, 4.4, 5.3, 6.2]
-	var batte := _colpi(battiti, 1.0, 0.7)
+	var batte := _colpi(BATTITI, 1.0, 0.7)
 	_trema(batte * 0.7 + _colpi([7.4], 3.0, 1.6))
 	var allarme := (0.5 + 0.5 * sin(tempo * 7.0)) * _e(7.3, 7.6)
 	if tempo < 4.2:
@@ -805,7 +914,16 @@ func _scena_cervello() -> void:
 			_im("cervello", p + o, zz, Color(1.0, 0.3, 0.28, 0.6) if tempo > 7.3 else Color(0.35, 0.9, 0.85, 0.5), Rect2(4, 0, 47, 53), true)
 		_im("cervello", p, zz, Color(1.35, 1.25, 1.25), Rect2(4, 0, 47, 53))
 		var vz := z * 1.5
-		_im("vetro", c - Vector2(32, 32) * vz, vz, Color(1, 1, 1, 0.92))
+		if fini == null:
+			_im("vetro", c - Vector2(32, 32) * vz, vz, Color(1, 1, 1, 0.92))
+		else:
+			_im("vasca", c - Vector2(32, 32) * vz, vz, Color(1, 1, 1, 0.92))
+			var numero := 0
+			for sopra in [true, false]:
+				for destra in [false, true]:
+					for quale in [1, 0]:
+						_cavo(CAVI[quale], c, vz, sopra, destra, numero, batte)
+						numero += 1
 		for i in 18:
 			var eta := fposmod(tempo * (0.25 + 0.2 * _a(i, 101.0)) + _a(i, 102.0), 1.0)
 			_bolla(c + Vector2((_a(i, 103.0) - 0.5) * 48.0 * vz, (22.0 - eta * 46.0) * vz), 1 + i % 3, Color(0.6, 1.0, 0.95, 0.75 * sin(eta * PI)))

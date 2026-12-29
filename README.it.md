@@ -65,6 +65,10 @@ A sinistra il gioco com'è, a destra la stessa scena con la mod. Guarda la linea
 
 **L'incontro con Mother Brain**
 
+<img src="images/slide-motherbrain.gif" alt="Mother Brain da vicino, con la linea che si muove" width="100%">
+
+Più la scena si avvicina, più il disegno guadagna: punti più fini, più forma, più movimento. A sinistra la versione 1.2, a destra la 1.3.
+
 ![L'incontro con Mother Brain: prima e dopo](images/motherbrain.jpg)
 
 **La fine di Zebes (spoiler)**

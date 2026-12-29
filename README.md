@@ -65,6 +65,10 @@ Left, the game as it is. Right, the same scene with the mod. Watch the line move
 
 **Meeting Mother Brain**
 
+<img src="images/slide-motherbrain.gif" alt="Mother Brain up close, with a sliding line" width="100%">
+
+The closer the camera gets, the more the drawing gains: finer pixels, more shape, more movement. Left, version 1.2. Right, version 1.3.
+
 ![Meeting Mother Brain: before and after](images/motherbrain.jpg)
 
 **The end of Zebes (spoiler)**
