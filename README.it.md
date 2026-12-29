@@ -30,21 +30,29 @@ Non puoi? Anche una stella a questa pagina o una parola a un amico mi aiutano.
 
 ## Cosa aggiunge
 
-A sinistra il gioco com'è, a destra la stessa scena con la mod.
+A sinistra il gioco com'è, a destra la stessa scena con la mod. Guarda la linea che si muove.
 
 **Il volo verso Zebes**
+
+![Il volo verso Zebes, con la linea che si muove](images/slide-flight.gif)
 
 ![Il volo verso Zebes: prima e dopo](images/flight.jpg)
 
 **L'atterraggio sotto la pioggia**
 
+![L'atterraggio sotto la pioggia, con la linea che si muove](images/slide-landing.gif)
+
 ![L'atterraggio sotto la pioggia: prima e dopo](images/landing.jpg)
 
 **La nebbia viva**
 
+![La nebbia viva, con la linea che si muove](images/slide-fog.gif)
+
 ![La nebbia viva: prima e dopo](images/fog.jpg)
 
 **Nemici, luci e foschia**
+
+![Nemici, luci e foschia, con la linea che si muove](images/slide-enemies.gif)
 
 ![Nemici, luci e foschia: prima e dopo](images/enemies.jpg)
 
