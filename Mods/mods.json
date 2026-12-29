@@ -4,7 +4,7 @@
    "name": "Living Zebes",
    "author": "Muramasa1982",
    "description": "All in one: living fog, enemy remains, a cockpit for the ship, free aim and light. Every part has its own switch. Damage and timing do not change. Keep it at the top of the list. The mod is free. Guide, video and cinematics: github.com/Muramasa1982/Living-Zebes - If you like it, a coffee is always welcome: the button is on that page.",
-   "revision": 3,
+   "revision": 4,
    "options": [
     {
      "id": "bordo",
@@ -205,6 +205,13 @@
     "graphics",
     "effects",
     "atmosphere"
+   ],
+   "previews": [
+    "preview/zebes.png",
+    "preview/ship.png",
+    "preview/fog.png",
+    "preview/cockpit.png",
+    "preview/boss.png"
    ],
    "files": {
     "code/events.luau": 2973,
@@ -429,7 +436,12 @@
     "options/scia/looks/viva_scia/scia.luau": 1802,
     "options/spari/looks/viva_nemici/look.json": 56,
     "options/tinta/looks/hd2d/look.json": 56,
-    "options/vivi/looks/viva_nemici/look.json": 57
+    "options/vivi/looks/viva_nemici/look.json": 57,
+    "preview/boss.png": 69166,
+    "preview/cockpit.png": 89530,
+    "preview/fog.png": 67255,
+    "preview/ship.png": 63629,
+    "preview/zebes.png": 175785
    }
   }
  }

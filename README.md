@@ -6,7 +6,9 @@
 
 🇮🇹 [Leggi in italiano](README.it.md)
 
-![Zebes breaks apart](images/planet-breaks.jpg)
+[![Watch the 53-second trailer](images/trailer.gif)](Downloads/Living-Zebes-Spot.mp4)
+
+**[Watch the trailer with sound (53 seconds)](Downloads/Living-Zebes-Spot.mp4)**  |  [What is new](CHANGELOG.md)
 
 ## Why I made it
 
@@ -28,10 +30,35 @@ No coffee to spare? A star on this page or a word to a friend helps too.
 
 ## What it adds
 
-| | |
-|---|---|
-| ![Flight to Zebes](images/flight-to-zebes.jpg) | ![Landing in the rain](images/landing.jpg) |
-| ![Ridley](images/boss-ridley.jpg) | ![Mother Brain](images/boss-mother-brain.jpg) |
+Left, the game as it is. Right, the same scene with the mod.
+
+**The flight to Zebes**
+
+![The flight to Zebes: before and after](images/flight.jpg)
+
+**Landing in the rain**
+
+![Landing in the rain: before and after](images/landing.jpg)
+
+**Living fog**
+
+![Living fog: before and after](images/fog.jpg)
+
+**Enemies, light and mist**
+
+![Enemies, light and mist: before and after](images/enemies.jpg)
+
+**Inside the ship**
+
+![Inside the ship: before and after](images/cockpit.jpg)
+
+**Meeting Mother Brain**
+
+![Meeting Mother Brain: before and after](images/motherbrain.jpg)
+
+**The end of Zebes (spoiler)**
+
+![The end of Zebes (spoiler): before and after](images/ending.jpg)
 
 - **Living fog and rain** that react to Samus, wings, shots and doors
 - **A ship with weight** that banks, hovers and shudders, in flight and on landing
@@ -47,7 +74,7 @@ Every part has its own switch on the MODS page.
 
 ## Install
 
-Made for Rebirth **2.2.0-unstable.21**, with *3D EFFECTS* on.
+Tested on the stable release **Rebirth 2.2.2**. Keep *3D EFFECTS* on. Found a problem or have an idea? [Tell me here](../../issues/new/choose).
 
 **The mod, from inside the game**
 
@@ -70,7 +97,7 @@ If the game slows down, switch off *Light: glow* first, then *World: depth*. The
 
 ## What is not in here
 
-There is no ROM and no music, sound or picture taken from the game. The mod works on the copy you already have. The screenshots on this page show the game running with the mod.
+There is no ROM and no music, sound or picture taken from the game. The mod works on the copy you already have. The pictures on this page, the trailer and the mod's previews show the game running with the mod.
 
 ## Thanks
 

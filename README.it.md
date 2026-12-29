@@ -6,7 +6,9 @@
 
 🇬🇧 [Read in English](README.md)
 
-![Zebes si spacca](images/planet-breaks.jpg)
+[![Guarda lo spot di 53 secondi](images/trailer.gif)](Downloads/Living-Zebes-Spot.mp4)
+
+**[Guarda lo spot con l'audio (53 secondi)](Downloads/Living-Zebes-Spot.mp4)**  |  [Novità](CHANGELOG.md)
 
 ## Perché l'ho fatta
 
@@ -28,10 +30,35 @@ Non puoi? Anche una stella a questa pagina o una parola a un amico mi aiutano.
 
 ## Cosa aggiunge
 
-| | |
-|---|---|
-| ![Volo verso Zebes](images/flight-to-zebes.jpg) | ![Atterraggio sotto la pioggia](images/landing.jpg) |
-| ![Ridley](images/boss-ridley.jpg) | ![Mother Brain](images/boss-mother-brain.jpg) |
+A sinistra il gioco com'è, a destra la stessa scena con la mod.
+
+**Il volo verso Zebes**
+
+![Il volo verso Zebes: prima e dopo](images/flight.jpg)
+
+**L'atterraggio sotto la pioggia**
+
+![L'atterraggio sotto la pioggia: prima e dopo](images/landing.jpg)
+
+**La nebbia viva**
+
+![La nebbia viva: prima e dopo](images/fog.jpg)
+
+**Nemici, luci e foschia**
+
+![Nemici, luci e foschia: prima e dopo](images/enemies.jpg)
+
+**Dentro l'astronave**
+
+![Dentro l'astronave: prima e dopo](images/cockpit.jpg)
+
+**L'incontro con Mother Brain**
+
+![L'incontro con Mother Brain: prima e dopo](images/motherbrain.jpg)
+
+**La fine di Zebes (spoiler)**
+
+![La fine di Zebes (spoiler): prima e dopo](images/ending.jpg)
 
 - **Nebbia e pioggia vive**, che reagiscono a Samus, ali, spari e porte
 - **Un'astronave con un peso**, che si piega, galleggia e trema, in volo e quando atterra
@@ -47,7 +74,7 @@ Ogni parte si accende e si spegne nella pagina MOD.
 
 ## Installazione
 
-Fatta per Rebirth **2.2.0-unstable.21**, con *3D EFFECTS* acceso.
+Provata sulla versione stabile **Rebirth 2.2.2**. Tieni acceso *3D EFFECTS*. Hai trovato un problema o hai un'idea? [Scrivimi qui](../../issues/new/choose).
 
 **La mod, direttamente dal gioco**
 
@@ -70,7 +97,7 @@ Se il gioco rallenta, spegni prima *Luce: bagliore*, poi *Mondo: profondità*. I
 
 ## Cosa non c'è
 
-Non c'è nessuna ROM, e nessuna musica, suono o immagine presa dal gioco. La mod lavora sulla copia che hai già. Le schermate di questa pagina mostrano il gioco con la mod attiva.
+Non c'è nessuna ROM, e nessuna musica, suono o immagine presa dal gioco. La mod lavora sulla copia che hai già. Le immagini di questa pagina, lo spot e le anteprime della mod mostrano il gioco con la mod attiva.
 
 ## Grazie
 

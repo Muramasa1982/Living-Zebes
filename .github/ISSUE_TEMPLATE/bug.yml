@@ -1,0 +1,21 @@
+name: Something is wrong
+description: Report a bug in the mod
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: {label: "What happens, and where in the game?", description: A picture or a short video helps a lot.}
+    validations: {required: true}
+  - type: input
+    id: game
+    attributes: {label: Version of Super Metroid Rebirth, placeholder: "2.2.2"}
+    validations: {required: true}
+  - type: input
+    id: system
+    attributes: {label: System and graphics card, placeholder: "Windows 11, RTX 4070"}
+  - type: dropdown
+    id: cinematics
+    attributes: {label: "Are the cinematics installed?", options: ["Yes", "No"]}
+  - type: input
+    id: others
+    attributes: {label: Other mods switched on}
