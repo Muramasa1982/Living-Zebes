@@ -1,0 +1,9 @@
+{
+  "palette": [[0.7, 0.7, 0.7, 0.55], [0.6, 0.6, 0.6, 0.35], [0.5, 0.5, 0.5, 0.0]],
+  "cooling": 26,
+  "size": 2,
+  "depth": "launched",
+  "drag": 0.88,
+  "lit": true,
+  "strike": "pass", "lit_by": ["room", "behind_front"]
+}

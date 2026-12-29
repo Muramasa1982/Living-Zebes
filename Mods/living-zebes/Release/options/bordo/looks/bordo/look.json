@@ -1,0 +1,21 @@
+// The inside of Samus's ship and the screen of its computer, drawn over the room while she is aboard. Told what to show by cues
+// (code/events.luau).
+{
+  "of": "rooms",
+  "rooms": ["rooms/crateria/landing_site.room"],
+  "pens": {
+    "fuori": { "depth": "over_room", "shader": "looks/bordo/fuori.gdshader", "lit_by": [] },
+    "interno": { "depth": "over_room", "shader": "looks/bordo/caldo.gdshader", "lit_by": [] },
+    "fondo": { "depth": "over_room", "shader": "looks/bordo/fondo.gdshader", "lit_by": [] },
+    "tratto": { "depth": "over_room", "shader": "looks/bordo/piano.gdshader", "lit_by": [] },
+    "notte": { "depth": "over_room", "shader": "looks/bordo/piano.gdshader", "lit_by": [] },
+    "figura": { "depth": "over_room", "shader": "looks/bordo/figura.gdshader", "lit_by": [] },
+    "corpo": { "depth": "over_room", "shader": "looks/bordo/corpo.gdshader", "lit_by": [] },
+    "sopra": { "depth": "over_room", "shader": "looks/bordo/piano.gdshader", "lit_by": [] },
+    "radar": { "depth": "over_room", "shader": "looks/bordo/radar.gdshader", "lit_by": [] },
+    "testo": { "depth": "over_room", "shader": "looks/bordo/piano.gdshader", "lit_by": [] },
+    "samus": { "depth": "over_room", "shader": "looks/bordo/piano.gdshader", "lit_by": [] },
+    "buio": { "depth": "over_room", "shader": "looks/bordo/piano.gdshader", "lit_by": [] }
+  },
+  "code": "looks/bordo/bordo.luau"
+}

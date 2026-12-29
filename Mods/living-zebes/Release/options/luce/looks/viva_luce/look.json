@@ -1,0 +1,6 @@
+// Light on Samus's suit: the area's own along her edges, her charge's as it gathers, and a flash from each shot as it leaves.
+{
+  "of": "rooms",
+  "pens": { "luce": { "depth": "in_front_of_things", "shader": "looks/viva_luce/luce.gdshader" } },
+  "code": "looks/viva_luce/luce.luau"
+}

@@ -1,0 +1,2 @@
+// Smoke the field drives out along the ground.
+{ "palette": [[0.62, 0.66, 0.7, 0.34], [0.5, 0.53, 0.58, 0.24], [0.4, 0.42, 0.47, 0.12], [0.35, 0.36, 0.4, 0.0]], "cooling": 58, "size": 2, "depth": "launched", "gravity": -0.0045, "drag": 0.965, "swell": 0.075, "strike": "pass" }

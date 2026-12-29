@@ -1,0 +1,119 @@
+// LIBERA, a way to play with the controls: as the cartridge has them, and with one button that has Samus stand where she is and aim any
+// way round with the stick, or with up and down turn by turn.
+{
+ "name": "mira_stile",
+ "for": "physical",
+ "code": "controls/libera.luau",
+ "inputs": {
+  "up": {
+   "name": "mapping_up",
+   "buttons": [
+    "key:Up",
+    "pad:11",
+    "axis:1-"
+   ]
+  },
+  "down": {
+   "name": "mapping_down",
+   "buttons": [
+    "key:Down",
+    "pad:12",
+    "axis:1+"
+   ]
+  },
+  "left": {
+   "name": "mapping_left",
+   "buttons": [
+    "key:Left",
+    "pad:13",
+    "axis:0-"
+   ]
+  },
+  "right": {
+   "name": "mapping_right",
+   "buttons": [
+    "key:Right",
+    "pad:14",
+    "axis:0+"
+   ]
+  },
+  "attack": {
+   "name": "mapping_shot",
+   "buttons": [
+    "key:Z",
+    "face:3"
+   ]
+  },
+  "jump": {
+   "name": "mapping_jump",
+   "buttons": [
+    "key:X",
+    "face:1"
+   ]
+  },
+  "run": {
+   "name": "mapping_dash",
+   "buttons": [
+    "key:C",
+    "face:0"
+   ]
+  },
+  "free_aim": {
+   "name": "mira_ferma",
+   "buttons": [
+    "key:V",
+    "axis:4+"
+   ]
+  },
+  "angle_up": {
+   "name": "mapping_angle_up",
+   "buttons": [
+    "key:D",
+    "pad:10"
+   ]
+  },
+  "angle_down": {
+   "name": "mapping_angle_down",
+   "buttons": [
+    "key:F",
+    "pad:9"
+   ]
+  },
+  "item_select": {
+   "name": "mapping_item_select",
+   "buttons": [
+    "key:A",
+    "pad:4"
+   ]
+  },
+  "item_cancel": {
+   "name": "mapping_item_cancel",
+   "buttons": [
+    "key:S",
+    "face:2"
+   ]
+  },
+  "missile": {
+   "name": "mapping_missile"
+  },
+  "super_missile": {
+   "name": "mapping_super_missile"
+  },
+  "power_bomb": {
+   "name": "mapping_power_bomb"
+  },
+  "xray": {
+   "name": "mapping_xray"
+  },
+  "grapple": {
+   "name": "mapping_grapple"
+  },
+  "stick": {
+   "name": "mira_levetta",
+   "kind": "stick",
+   "buttons": [
+    "stick:0"
+   ]
+  }
+ }
+}

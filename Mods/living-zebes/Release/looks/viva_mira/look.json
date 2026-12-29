@@ -1,0 +1,13 @@
+// What her body does with what she does: the cannon's kick as it fires, the weight of a run, a stop and a landing, the cannon
+// red-hot after too much firing, and the suit failing as her energy runs out. She is drawn again with her own pixels as the
+// display shows them, moved by whole pixels: any suit, any light, and nothing of play.
+{
+  "of": "rooms",
+  "pens": {
+    "colpo": { "depth": "in_front_of_things", "shader": "looks/viva_mira/colpo.gdshader", "reads_beneath": true, "values": { "kicks": [0], "weighs": [0], "heats": [0], "ails": [0], "shines": [0] } },
+    "aria": { "depth": "in_front_of_things", "shader": "looks/viva_mira/aria.gdshader", "reads_beneath": true },
+    "acqua": { "depth": "in_front_of_room", "shader": "looks/viva_mira/acqua.gdshader", "reads_beneath": true },
+    "scarica": { "depth": "in_front_of_things", "lit_by": [] }
+  },
+  "code": "looks/viva_mira/mira.luau"
+}

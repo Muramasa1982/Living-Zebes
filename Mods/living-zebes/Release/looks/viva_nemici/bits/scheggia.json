@@ -1,0 +1,2 @@
+// A spark off metal: white, yellow, orange, falling.
+{ "palette": [[1.0, 1.0, 0.95, 1.0], [1.0, 0.88, 0.4, 1.0], [1.0, 0.55, 0.12, 1.0], [0.7, 0.22, 0.05, 1.0]], "cooling": 22, "step": 5, "size": 1, "depth": "launched", "gravity": 0.13, "drag": 0.97, "tail": 2, "lit": false, "strike": "rest" }

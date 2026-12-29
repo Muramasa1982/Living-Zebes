@@ -1,0 +1,2 @@
+// Dark smoke off her suit as it is about to give.
+{ "palette": [[0.36, 0.33, 0.35, 0.6], [0.27, 0.25, 0.28, 0.42], [0.18, 0.17, 0.2, 0.0]], "cooling": 44, "size": 1, "depth": "just_behind_player", "gravity": -0.012, "drag": 0.95, "swell": 0.06, "strike": "pass" }

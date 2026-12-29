@@ -1,0 +1,2 @@
+// The rain of Crateria is acid: here and there a thread of vapour goes up from the rock it eats.
+{ "palette": [[0.72, 0.80, 0.74, 0.30], [0.62, 0.72, 0.66, 0.18], [0.55, 0.64, 0.60, 0.0]], "cooling": 46, "size": 1, "depth": "launched", "gravity": -0.006, "drag": 0.96, "swell": 0.045, "lit": true, "lit_by": ["room", "behind_front"], "strike": "pass" }

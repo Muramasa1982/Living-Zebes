@@ -1,0 +1,21 @@
+// Light and depth over the room as it is drawn: a soft glow about what shines, each area's own colours, a strong blow that colours the
+// whole room for a moment, the shadows shots throw behind who stands in their light, what passes close before the eye out of focus,
+// floors that shine, lava with living veins, and bosses that crack open as they die. It sees the game and changes nothing of it.
+// Each part's value is nought here and one where its option is on.
+{
+  "of": "rooms",
+  "display": { "effects_3d": true },
+  "pens": {
+    "ombre": { "depth": "mid_ground", "shader": "looks/hd2d/ombra.gdshader", "values": { "ombre": [0.0] } },
+    "crepe": { "depth": "just_behind_player", "shader": "looks/hd2d/crepe.gdshader", "values": { "crepe": [0.0] } },
+    "crepe_davanti": { "depth": "behind_tiles_in_front", "shader": "looks/hd2d/crepe.gdshader" },
+    "riflessi": { "depth": "in_front_of_room", "shader": "looks/hd2d/riflesso.gdshader", "covers": "view", "reads_beneath": true, "reads_solid": true, "values": { "riflessi": [0.0] } },
+    "lava": { "depth": "liquid", "shader": "looks/hd2d/lava.gdshader", "covers": "view", "values": { "lava": [0.0] } },
+    "primo": { "depth": "over_room", "shader": "looks/hd2d/primo.gdshader", "covers": "view", "values": { "primo": [0.0] } },
+    "lente": { "depth": "over_room", "shader": "looks/hd2d/lente.gdshader", "covers": "view", "reads_beneath": true, "values": { "bagliore": [0.0], "colore": [0.0], "tinta": [0.0] } }
+  },
+  "passes": {
+    "vicini": { "shader": "looks/hd2d/vicini.gdshader", "width": 256, "height": 144, "covers": "view", "at_rest": true }
+  },
+  "code": "looks/hd2d/hd2d.luau"
+}

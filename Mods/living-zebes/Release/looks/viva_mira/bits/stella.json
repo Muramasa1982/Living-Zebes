@@ -1,0 +1,2 @@
+// One of the four the flash at the muzzle bursts in: straight on its way, slowing.
+{ "palette": [[1.0, 1.0, 0.92, 1.0], [1.0, 0.6, 0.2, 1.0], [0.7, 0.3, 0.1, 1.0]], "cooling": 8, "step": 3, "size": 1, "depth": "launched", "gravity": 0.0, "drag": 0.86, "tail": 2, "lit": false, "strike": "rest" }

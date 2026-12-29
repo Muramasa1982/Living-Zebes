@@ -1,0 +1,8 @@
+// A small notice as an enemy is met for the first time: the ship's computer has a sheet of it from now on.
+{
+  "of": "rooms",
+  "pens": {
+    "piano": { "depth": "over_room", "shader": "looks/bordo_avviso/piano.gdshader", "lit_by": [] }
+  },
+  "code": "looks/bordo_avviso/avviso.luau"
+}

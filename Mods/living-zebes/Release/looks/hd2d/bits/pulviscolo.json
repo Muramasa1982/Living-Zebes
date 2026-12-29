@@ -1,0 +1,2 @@
+// Dust that catches the light as it turns.
+{ "palette": [[0.8, 0.88, 1.0, 0.0], [0.8, 0.88, 1.0, 0.42], [0.7, 0.8, 0.95, 0.14], [0.85, 0.92, 1.0, 0.45], [0.7, 0.8, 0.95, 0.0]], "cooling": 190, "size": 1, "depth": "launched", "lit": false, "strike": "pass" }

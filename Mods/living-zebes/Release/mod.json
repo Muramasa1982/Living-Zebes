@@ -1,0 +1,219 @@
+{
+ "id": "living-zebes",
+ "name": "Living Zebes",
+ "description": "All in one: living fog, enemy remains, a cockpit for the ship, free aim and light. Every part has its own switch. Damage and timing do not change. Keep it at the top of the list. github.com/Muramasa1982/Living-Zebes",
+ "api": 1,
+ "tags": [
+  "samus",
+  "enemies",
+  "graphics",
+  "effects",
+  "atmosphere"
+ ],
+ "conflicts": [
+  "samus-viva",
+  "plasma-visivo",
+  "nemici-vivi",
+  "audio-plasma-orchestrale",
+  "nave-viva",
+  "computer-bordo",
+  "resti",
+  "mira-libera",
+  "nebbia-viva"
+ ],
+ "options": [
+  {
+   "id": "bordo",
+   "name": "Ship: computer",
+   "description": "Cockpit, weather, statistics, bestiary and medals.",
+   "on": true
+  },
+  {
+   "id": "ambiente",
+   "name": "Ship: sounds",
+   "description": "Rain on the glass, wind, thunder and the hum aboard.",
+   "on": true
+  },
+  {
+   "id": "nave",
+   "name": "Ship: outside",
+   "description": "Magnetic field, smoke and trembling air below the ship.",
+   "on": true
+  },
+  {
+   "id": "sangue",
+   "name": "Remains: blood",
+   "description": "Blood, bone and flesh. Off: clean remains.",
+   "on": true
+  },
+  {
+   "id": "resti",
+   "name": "Enemy remains",
+   "description": "Pieces with real physics. Gone when you change room.",
+   "on": true
+  },
+  {
+   "id": "spari",
+   "name": "Enemies: shots",
+   "description": "Their shots cast light and kick back.",
+   "on": true
+  },
+  {
+   "id": "nubi",
+   "name": "Enemies: clouds",
+   "description": "Puffs and drops of acid and spores.",
+   "on": true
+  },
+  {
+   "id": "colpiti",
+   "name": "Enemies: hits",
+   "description": "They give a pixel or two when you hit them.",
+   "on": true
+  },
+  {
+   "id": "vivi",
+   "name": "Enemies: living bodies",
+   "description": "Weight, dust, trails and light for them too.",
+   "on": true
+  },
+  {
+   "id": "ferite",
+   "name": "Enemies: wounds",
+   "description": "Their wounds show how much they have left.",
+   "on": true
+  },
+  {
+   "id": "peso",
+   "name": "Samus: weight",
+   "description": "She leans as she runs, stops and lands. Looks only.",
+   "on": true
+  },
+  {
+   "id": "rinculo",
+   "name": "Samus: recoil",
+   "description": "The cannon kicks back at every shot. Looks only.",
+   "on": true
+  },
+  {
+   "id": "lampo",
+   "name": "Samus: flash",
+   "description": "The suit lights up in the colour of the shot.",
+   "on": true
+  },
+  {
+   "id": "calore",
+   "name": "Samus: heat",
+   "description": "The cannon glows if you fire without rest.",
+   "on": true
+  },
+  {
+   "id": "allarme",
+   "name": "Samus: alarm",
+   "description": "Low on energy, the suit sparks and smokes.",
+   "on": true
+  },
+  {
+   "id": "scia",
+   "name": "Samus: trail",
+   "description": "A soft trail in somersaults, runs and falls.",
+   "on": true
+  },
+  {
+   "id": "luce",
+   "name": "Samus: light",
+   "description": "The area, the charge and shots light the suit.",
+   "on": true
+  },
+  {
+   "id": "polvere",
+   "name": "Samus: dust",
+   "description": "Dust on landing. Leave off with Pixel Particles.",
+   "on": false
+  },
+  {
+   "id": "mira",
+   "name": "Samus: free aim",
+   "description": "Aim all around. Choose the FREE AIM control style.",
+   "on": true
+  },
+  {
+   "id": "pioggia",
+   "name": "World: living rain",
+   "description": "Drops with weight and wind: they hit, splash and run.",
+   "on": true
+  },
+  {
+   "id": "nebbia",
+   "name": "World: living fog",
+   "description": "Fog that parts as you pass, shoot or jump.",
+   "on": true
+  },
+  {
+   "id": "leggera",
+   "name": "World: light mist",
+   "description": "Mist at half strength, if it hides too much.",
+   "on": false
+  },
+  {
+   "id": "atmosfera",
+   "name": "World: atmosphere",
+   "description": "Mist, light rays and motes for every area.",
+   "on": true
+  },
+  {
+   "id": "profondita",
+   "name": "World: depth",
+   "description": "Backgrounds in relief, with the shadows of rocks.",
+   "on": true
+  },
+  {
+   "id": "colore",
+   "name": "World: colours",
+   "description": "A tint for each area, with sparks, spores and motes.",
+   "on": true
+  },
+  {
+   "id": "primopiano",
+   "name": "World: foreground",
+   "description": "Rocks, trunks and pipes sweep close as you run.",
+   "on": true
+  },
+  {
+   "id": "riflessi",
+   "name": "World: reflections",
+   "description": "Wet or polished floors mirror the scene.",
+   "on": true
+  },
+  {
+   "id": "lava",
+   "name": "World: living lava",
+   "description": "Bright veins in lava and acid, with splashes.",
+   "on": true
+  },
+  {
+   "id": "bagliore",
+   "name": "Light: glow",
+   "description": "Shots, visors, doors and lava bleed into the air.",
+   "on": true
+  },
+  {
+   "id": "ombre",
+   "name": "Light: shot shadows",
+   "description": "Shots and blasts throw shadows behind things.",
+   "on": true
+  },
+  {
+   "id": "tinta",
+   "name": "Light: heavy hits",
+   "description": "Heavy hits colour the room for a moment.",
+   "on": true
+  },
+  {
+   "id": "crepe",
+   "name": "Bosses: the end",
+   "description": "They crack with light and fly to pieces.",
+   "on": true
+  }
+ ],
+ "author": "Muramasa1982"
+}

@@ -1,0 +1,17 @@
+// The picture behind the room given depth: raised by its own light and shade so that it shifts as the view moves, lit from above
+// and by Samus as she passes, softened as a thing further off is, and under the shadow the room's tiles cast on it.
+{
+  "of": "rooms",
+  "display": { "effects_3d": true },
+  "pens": {
+    "sfondo": {
+      "depth": "backdrop", "shader": "looks/plasma_profondita/sfondo.gdshader", "covers": "view", "reads_beneath": true,
+      "values": { "raised": [5.0], "soft": [0.75], "relief": [1.0], "shadow": [0.62] }
+    },
+    "acqua": { "depth": "in_front_of_room", "shader": "looks/plasma_profondita/acqua.gdshader", "covers": "view", "reads_beneath": true }
+  },
+  "code": "looks/plasma_profondita/profondita.luau",
+  "passes": {
+    "sagoma": { "shader": "looks/plasma_profondita/sagoma.gdshader", "width": 240, "height": 136, "covers": "view", "reads_tiles": true }
+  }
+}

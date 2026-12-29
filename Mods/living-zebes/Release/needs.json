@@ -1,0 +1,14 @@
+{
+ "api": 1,
+ "conflicts": [
+  "samus-viva",
+  "plasma-visivo",
+  "nemici-vivi",
+  "audio-plasma-orchestrale",
+  "nave-viva",
+  "computer-bordo",
+  "resti",
+  "mira-libera",
+  "nebbia-viva"
+ ]
+}

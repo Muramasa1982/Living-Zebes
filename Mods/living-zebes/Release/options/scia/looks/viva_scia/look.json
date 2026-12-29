@@ -1,0 +1,6 @@
+// Where Samus has just been, as she spins, runs flat out or falls fast: her own pictures left behind her, soft and going out.
+{
+  "of": "rooms",
+  "pens": { "scia": { "depth": "just_behind_player", "shader": "looks/viva_scia/scia.gdshader" } },
+  "code": "looks/viva_scia/scia.luau"
+}

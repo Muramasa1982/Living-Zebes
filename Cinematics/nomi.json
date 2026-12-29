@@ -1,0 +1,800 @@
+{
+ "english": {
+  "description": "All in one: living fog, enemy remains, a cockpit for the ship, free aim and light. Every part has its own switch. Damage and timing do not change. Keep it at the top of the list. github.com/Muramasa1982/Living-Zebes",
+  "options": {
+   "bordo": [
+    "Ship: computer",
+    "Cockpit, weather, statistics, bestiary and medals."
+   ],
+   "ambiente": [
+    "Ship: sounds",
+    "Rain on the glass, wind, thunder and the hum aboard."
+   ],
+   "nave": [
+    "Ship: outside",
+    "Magnetic field, smoke and trembling air below the ship."
+   ],
+   "sangue": [
+    "Remains: blood",
+    "Blood, bone and flesh. Off: clean remains."
+   ],
+   "resti": [
+    "Enemy remains",
+    "Pieces with real physics. Gone when you change room."
+   ],
+   "spari": [
+    "Enemies: shots",
+    "Their shots cast light and kick back."
+   ],
+   "nubi": [
+    "Enemies: clouds",
+    "Puffs and drops of acid and spores."
+   ],
+   "colpiti": [
+    "Enemies: hits",
+    "They give a pixel or two when you hit them."
+   ],
+   "vivi": [
+    "Enemies: living bodies",
+    "Weight, dust, trails and light for them too."
+   ],
+   "ferite": [
+    "Enemies: wounds",
+    "Their wounds show how much they have left."
+   ],
+   "peso": [
+    "Samus: weight",
+    "She leans as she runs, stops and lands. Looks only."
+   ],
+   "rinculo": [
+    "Samus: recoil",
+    "The cannon kicks back at every shot. Looks only."
+   ],
+   "lampo": [
+    "Samus: flash",
+    "The suit lights up in the colour of the shot."
+   ],
+   "calore": [
+    "Samus: heat",
+    "The cannon glows if you fire without rest."
+   ],
+   "allarme": [
+    "Samus: alarm",
+    "Low on energy, the suit sparks and smokes."
+   ],
+   "scia": [
+    "Samus: trail",
+    "A soft trail in somersaults, runs and falls."
+   ],
+   "luce": [
+    "Samus: light",
+    "The area, the charge and shots light the suit."
+   ],
+   "mira": [
+    "Samus: free aim",
+    "Aim all around. Choose the FREE AIM control style."
+   ],
+   "polvere": [
+    "Samus: dust",
+    "Dust on landing. Leave off with Pixel Particles."
+   ],
+   "pioggia": [
+    "World: living rain",
+    "Drops with weight and wind: they hit, splash and run."
+   ],
+   "nebbia": [
+    "World: living fog",
+    "Fog that parts as you pass, shoot or jump."
+   ],
+   "leggera": [
+    "World: light mist",
+    "Mist at half strength, if it hides too much."
+   ],
+   "atmosfera": [
+    "World: atmosphere",
+    "Mist, light rays and motes for every area."
+   ],
+   "profondita": [
+    "World: depth",
+    "Backgrounds in relief, with the shadows of rocks."
+   ],
+   "colore": [
+    "World: colours",
+    "A tint for each area, with sparks, spores and motes."
+   ],
+   "primopiano": [
+    "World: foreground",
+    "Rocks, trunks and pipes sweep close as you run."
+   ],
+   "riflessi": [
+    "World: reflections",
+    "Wet or polished floors mirror the scene."
+   ],
+   "lava": [
+    "World: living lava",
+    "Bright veins in lava and acid, with splashes."
+   ],
+   "bagliore": [
+    "Light: glow",
+    "Shots, visors, doors and lava bleed into the air."
+   ],
+   "ombre": [
+    "Light: shot shadows",
+    "Shots and blasts throw shadows behind things."
+   ],
+   "tinta": [
+    "Light: heavy hits",
+    "Heavy hits colour the room for a moment."
+   ],
+   "crepe": [
+    "Bosses: the end",
+    "They crack with light and fly to pieces."
+   ]
+  }
+ },
+ "french": {
+  "description": "Tout en un : brume vivante, restes des ennemis, cabine du vaisseau, visée libre et lumière. Chaque partie s'active à part. Dégâts et rythme inchangés. À garder en haut de la liste. github.com/Muramasa1982/Living-Zebes",
+  "options": {
+   "bordo": [
+    "Vaisseau : ordinateur",
+    "Cabine, météo, statistiques, bestiaire et médailles."
+   ],
+   "ambiente": [
+    "Vaisseau : sons",
+    "Pluie sur la vitre, vent, tonnerre et ronronnement."
+   ],
+   "nave": [
+    "Vaisseau : dehors",
+    "Champ magnétique, fumée et air qui tremble dessous."
+   ],
+   "sangue": [
+    "Restes : sang",
+    "Sang, os et chair. Désactivé : restes propres."
+   ],
+   "resti": [
+    "Restes des ennemis",
+    "Morceaux à la physique réelle. Partent avec la salle."
+   ],
+   "spari": [
+    "Ennemis : tirs",
+    "Leurs tirs éclairent et ont du recul."
+   ],
+   "nubi": [
+    "Ennemis : nuages",
+    "Bouffées et gouttes d'acide et de spores."
+   ],
+   "colpiti": [
+    "Ennemis : impacts",
+    "Ils reculent d'un pixel ou deux sous vos tirs."
+   ],
+   "vivi": [
+    "Ennemis : corps vivants",
+    "Poids, poussière, traînées et lumière, comme Samus."
+   ],
+   "ferite": [
+    "Ennemis : blessures",
+    "Les blessures montrent ce qu'il leur reste."
+   ],
+   "peso": [
+    "Samus : poids",
+    "Elle se penche en course et à l'arrêt. Visuel."
+   ],
+   "rinculo": [
+    "Samus : recul",
+    "Le canon recule à chaque tir. Visuel."
+   ],
+   "lampo": [
+    "Samus : éclair",
+    "La combinaison prend la couleur du tir."
+   ],
+   "calore": [
+    "Samus : chaleur",
+    "Le canon rougit si vous tirez sans arrêt."
+   ],
+   "allarme": [
+    "Samus : alarme",
+    "À bout d'énergie, la combinaison fume et crépite."
+   ],
+   "scia": [
+    "Samus : traînée",
+    "Une douce traînée en salto, course et chute."
+   ],
+   "luce": [
+    "Samus : lumière",
+    "Zone, charge et tirs éclairent la combinaison."
+   ],
+   "mira": [
+    "Samus : visée libre",
+    "Visez partout. Choisissez le style VISÉE LIBRE."
+   ],
+   "polvere": [
+    "Samus : poussière",
+    "Poussière à l'atterrissage. Inutile avec Pixel Particles."
+   ],
+   "pioggia": [
+    "Monde : pluie vivante",
+    "Des gouttes lourdes : elles frappent et ruissellent."
+   ],
+   "nebbia": [
+    "Monde : brume vivante",
+    "La brume s'écarte quand vous passez, tirez, sautez."
+   ],
+   "leggera": [
+    "Monde : brume légère",
+    "Brume à moitié, si elle cache trop."
+   ],
+   "atmosfera": [
+    "Monde : atmosphère",
+    "Brume, rayons et poussières pour chaque zone."
+   ],
+   "profondita": [
+    "Monde : profondeur",
+    "Décors en relief, avec l'ombre des roches."
+   ],
+   "colore": [
+    "Monde : couleurs",
+    "Une teinte par zone, étincelles, spores, poussières."
+   ],
+   "primopiano": [
+    "Monde : premier plan",
+    "Roches, troncs et tuyaux défilent tout près."
+   ],
+   "riflessi": [
+    "Monde : reflets",
+    "Les sols lisses ou mouillés reflètent la scène."
+   ],
+   "lava": [
+    "Monde : lave vivante",
+    "Veines de lumière dans la lave et l'acide."
+   ],
+   "bagliore": [
+    "Lumière : halo",
+    "Tirs, visières, portes et lave rayonnent dans l'air."
+   ],
+   "ombre": [
+    "Lumière : ombres",
+    "Tirs et explosions projettent des ombres."
+   ],
+   "tinta": [
+    "Lumière : coups forts",
+    "Les coups forts colorent la salle un instant."
+   ],
+   "crepe": [
+    "Boss : la fin",
+    "Ils se fendent de lumière et volent en éclats."
+   ]
+  }
+ },
+ "spanish": {
+  "description": "Todo en uno: niebla viva, restos de enemigos, cabina de la nave, puntería libre y luz. Cada parte se activa aparte. Daño y tiempos no cambian. Mantenla arriba en la lista. github.com/Muramasa1982/Living-Zebes",
+  "options": {
+   "bordo": [
+    "Nave: ordenador",
+    "Cabina, clima, estadísticas, bestiario y medallas."
+   ],
+   "ambiente": [
+    "Nave: sonidos",
+    "Lluvia en el cristal, viento, truenos y zumbido."
+   ],
+   "nave": [
+    "Nave: exterior",
+    "Campo magnético, humo y aire que tiembla debajo."
+   ],
+   "sangue": [
+    "Restos: sangre",
+    "Sangre, huesos y carne. Apagado: restos limpios."
+   ],
+   "resti": [
+    "Restos de enemigos",
+    "Trozos con física real. Se van al cambiar de sala."
+   ],
+   "spari": [
+    "Enemigos: disparos",
+    "Sus disparos dan luz y retroceso."
+   ],
+   "nubi": [
+    "Enemigos: nubes",
+    "Nubes y gotas de ácido y esporas."
+   ],
+   "colpiti": [
+    "Enemigos: golpes",
+    "Retroceden un píxel o dos al recibir tus golpes."
+   ],
+   "vivi": [
+    "Enemigos: cuerpo vivo",
+    "Peso, polvo, estelas y luz también para ellos."
+   ],
+   "ferite": [
+    "Enemigos: heridas",
+    "Las heridas muestran cuánto les queda."
+   ],
+   "peso": [
+    "Samus: peso",
+    "Se inclina al correr, frenar y caer. Solo visual."
+   ],
+   "rinculo": [
+    "Samus: retroceso",
+    "El cañón retrocede en cada disparo. Solo visual."
+   ],
+   "lampo": [
+    "Samus: destello",
+    "El traje se enciende del color del disparo."
+   ],
+   "calore": [
+    "Samus: calor",
+    "El cañón se pone al rojo si disparas sin parar."
+   ],
+   "allarme": [
+    "Samus: alarma",
+    "Con poca energía, el traje echa chispas y humo."
+   ],
+   "scia": [
+    "Samus: estela",
+    "Una estela suave al girar, correr y caer."
+   ],
+   "luce": [
+    "Samus: luz",
+    "La zona, la carga y los disparos iluminan el traje."
+   ],
+   "mira": [
+    "Samus: puntería libre",
+    "Apunta a 360 grados. Elige el estilo PUNTERÍA LIBRE."
+   ],
+   "polvere": [
+    "Samus: polvo",
+    "Polvo al caer. Apágalo con Pixel Particles."
+   ],
+   "pioggia": [
+    "Mundo: lluvia viva",
+    "Gotas con peso y viento: golpean, salpican y corren."
+   ],
+   "nebbia": [
+    "Mundo: niebla viva",
+    "La niebla se aparta cuando pasas, disparas o saltas."
+   ],
+   "leggera": [
+    "Mundo: niebla leve",
+    "Niebla a media fuerza, si tapa demasiado."
+   ],
+   "atmosfera": [
+    "Mundo: atmósfera",
+    "Niebla, rayos de luz y motas en cada zona."
+   ],
+   "profondita": [
+    "Mundo: profundidad",
+    "Fondos en relieve, con las sombras de las rocas."
+   ],
+   "colore": [
+    "Mundo: colores",
+    "Un tono por zona, con chispas, esporas y motas."
+   ],
+   "primopiano": [
+    "Mundo: primer plano",
+    "Rocas, troncos y tubos pasan cerca al correr."
+   ],
+   "riflessi": [
+    "Mundo: reflejos",
+    "Los suelos pulidos o mojados reflejan la escena."
+   ],
+   "lava": [
+    "Mundo: lava viva",
+    "Vetas de luz en la lava y el ácido, con salpicaduras."
+   ],
+   "bagliore": [
+    "Luz: resplandor",
+    "Disparos, visores, puertas y lava brillan en el aire."
+   ],
+   "ombre": [
+    "Luz: sombras",
+    "Disparos y explosiones proyectan sombras."
+   ],
+   "tinta": [
+    "Luz: golpes fuertes",
+    "Los golpes fuertes tiñen la sala un instante."
+   ],
+   "crepe": [
+    "Jefes: el final",
+    "Se abren en grietas de luz y saltan en pedazos."
+   ]
+  }
+ },
+ "brazilian_portuguese": {
+  "description": "Tudo em um: névoa viva, restos dos inimigos, cabine da nave, mira livre e luz. Cada parte liga e desliga. Dano e tempos não mudam. Deixe no topo da lista. github.com/Muramasa1982/Living-Zebes",
+  "options": {
+   "bordo": [
+    "Nave: computador",
+    "Cabine, clima, estatísticas, bestiário e medalhas."
+   ],
+   "ambiente": [
+    "Nave: sons",
+    "Chuva no vidro, vento, trovões e o zumbido a bordo."
+   ],
+   "nave": [
+    "Nave: exterior",
+    "Campo magnético, fumaça e ar que treme embaixo."
+   ],
+   "sangue": [
+    "Restos: sangue",
+    "Sangue, ossos e carne. Desligado: restos limpos."
+   ],
+   "resti": [
+    "Restos dos inimigos",
+    "Pedaços com física real. Somem ao trocar de sala."
+   ],
+   "spari": [
+    "Inimigos: tiros",
+    "Os tiros deles dão luz e recuo."
+   ],
+   "nubi": [
+    "Inimigos: nuvens",
+    "Nuvens e gotas de ácido e esporos."
+   ],
+   "colpiti": [
+    "Inimigos: golpes",
+    "Recuam um pixel ou dois quando atingidos."
+   ],
+   "vivi": [
+    "Inimigos: corpo vivo",
+    "Peso, poeira, rastros e luz também para eles."
+   ],
+   "ferite": [
+    "Inimigos: feridas",
+    "As feridas mostram quanto ainda resta."
+   ],
+   "peso": [
+    "Samus: peso",
+    "Inclina ao correr, frear e pousar. Só visual."
+   ],
+   "rinculo": [
+    "Samus: recuo",
+    "O canhão recua a cada tiro. Só visual."
+   ],
+   "lampo": [
+    "Samus: clarão",
+    "O traje acende na cor do tiro."
+   ],
+   "calore": [
+    "Samus: calor",
+    "O canhão esquenta se você atira sem parar."
+   ],
+   "allarme": [
+    "Samus: alarme",
+    "Com pouca energia, o traje solta faíscas e fumaça."
+   ],
+   "scia": [
+    "Samus: rastro",
+    "Um rastro suave ao girar, correr e cair."
+   ],
+   "luce": [
+    "Samus: luz",
+    "A área, a carga e os tiros iluminam o traje."
+   ],
+   "mira": [
+    "Samus: mira livre",
+    "Mire em 360 graus. Escolha o estilo MIRA LIVRE."
+   ],
+   "polvere": [
+    "Samus: poeira",
+    "Poeira ao pousar. Desligue com Pixel Particles."
+   ],
+   "pioggia": [
+    "Mundo: chuva viva",
+    "Gotas com peso e vento: batem, respingam e escorrem."
+   ],
+   "nebbia": [
+    "Mundo: névoa viva",
+    "A névoa se abre quando você passa, atira ou salta."
+   ],
+   "leggera": [
+    "Mundo: névoa leve",
+    "Névoa pela metade, se esconder demais."
+   ],
+   "atmosfera": [
+    "Mundo: atmosfera",
+    "Névoa, raios de luz e partículas em cada área."
+   ],
+   "profondita": [
+    "Mundo: profundidade",
+    "Fundos em relevo, com as sombras das rochas."
+   ],
+   "colore": [
+    "Mundo: cores",
+    "Um tom por área, com faíscas, esporos e partículas."
+   ],
+   "primopiano": [
+    "Mundo: primeiro plano",
+    "Rochas, troncos e canos passam perto ao correr."
+   ],
+   "riflessi": [
+    "Mundo: reflexos",
+    "Pisos polidos ou molhados refletem a cena."
+   ],
+   "lava": [
+    "Mundo: lava viva",
+    "Veios de luz na lava e no ácido, com respingos."
+   ],
+   "bagliore": [
+    "Luz: brilho",
+    "Tiros, visores, portas e lava brilham no ar."
+   ],
+   "ombre": [
+    "Luz: sombras",
+    "Tiros e explosões projetam sombras."
+   ],
+   "tinta": [
+    "Luz: golpes fortes",
+    "Golpes fortes colorem a sala por um instante."
+   ],
+   "crepe": [
+    "Chefes: o fim",
+    "Racham em luz e voam em pedaços."
+   ]
+  }
+ },
+ "italian": {
+  "description": "Tutto in una mod: nebbia viva, resti dei nemici, cabina dell'astronave, mira libera e luce. Ogni parte si accende e si spegne. Danni e tempi non cambiano. Tienila in cima all'elenco. github.com/Muramasa1982/Living-Zebes",
+  "options": {
+   "bordo": [
+    "Nave: computer",
+    "Cabina, meteo, statistiche, bestiario e medaglie."
+   ],
+   "ambiente": [
+    "Nave: suoni",
+    "Pioggia sul vetro, vento, tuoni e ronzio di bordo."
+   ],
+   "nave": [
+    "Nave: esterno",
+    "Campo magnetico, fumo e aria che trema sotto la nave."
+   ],
+   "sangue": [
+    "Resti: sangue",
+    "Sangue, ossa e carne. Spento: resti puliti."
+   ],
+   "resti": [
+    "Resti dei nemici",
+    "Pezzi con fisica vera. Spariscono al cambio stanza."
+   ],
+   "spari": [
+    "Nemici: spari",
+    "I loro spari fanno luce e danno rinculo."
+   ],
+   "nubi": [
+    "Nemici: nubi",
+    "Sbuffi e gocce di acido e spore."
+   ],
+   "colpiti": [
+    "Nemici: colpi",
+    "Arretrano di un pixel o due quando li colpisci."
+   ],
+   "vivi": [
+    "Nemici: corpo vivo",
+    "Peso, polvere, scie e luce anche per loro, come per Samus."
+   ],
+   "ferite": [
+    "Nemici: ferite",
+    "Le ferite mostrano quanto manca alla fine."
+   ],
+   "peso": [
+    "Samus: peso",
+    "Si piega quando corre, frena e atterra. Solo visivo."
+   ],
+   "rinculo": [
+    "Samus: rinculo",
+    "Il cannone scatta indietro a ogni colpo. Solo visivo."
+   ],
+   "lampo": [
+    "Samus: lampo",
+    "La tuta si accende del colore dello sparo."
+   ],
+   "calore": [
+    "Samus: calore",
+    "Il cannone si arroventa se spari a raffica."
+   ],
+   "allarme": [
+    "Samus: allarme",
+    "Con poca vita la tuta fa scintille e fumo."
+   ],
+   "scia": [
+    "Samus: scia",
+    "Scia morbida in capriola, corsa e caduta."
+   ],
+   "luce": [
+    "Samus: luce",
+    "Zona, carica e spari illuminano la tuta."
+   ],
+   "polvere": [
+    "Samus: polvere",
+    "Polvere all'atterraggio. Spenta con Pixel Particles."
+   ],
+   "mira": [
+    "Samus: mira libera",
+    "Mira a 360 gradi. Scegli lo stile MIRA LIBERA nei comandi."
+   ],
+   "pioggia": [
+    "Mondo: pioggia viva",
+    "Gocce con peso e vento: battono, schizzano e scolano."
+   ],
+   "nebbia": [
+    "Mondo: nebbia viva",
+    "Nebbia che si sposta quando ci passi, spari o salti."
+   ],
+   "leggera": [
+    "Mondo: nebbia lieve",
+    "Nebbia a metà forza, se copre troppo."
+   ],
+   "atmosfera": [
+    "Mondo: atmosfera",
+    "Nebbia, raggi di luce e pulviscolo per ogni zona."
+   ],
+   "profondita": [
+    "Mondo: profondità",
+    "Sfondi in rilievo, con le ombre delle rocce."
+   ],
+   "colore": [
+    "Mondo: colori",
+    "Una tinta per zona, con scintille, spore e pulviscolo."
+   ],
+   "primopiano": [
+    "Mondo: primo piano",
+    "Rocce, tronchi e tubi passano vicini mentre corri."
+   ],
+   "riflessi": [
+    "Mondo: riflessi",
+    "I pavimenti lucidi o bagnati riflettono la scena."
+   ],
+   "lava": [
+    "Mondo: lava viva",
+    "Vene luminose nella lava e nell'acido, con schizzi."
+   ],
+   "bagliore": [
+    "Luce: bagliore",
+    "Spari, visori, porte e lava sfumano nell'aria."
+   ],
+   "ombre": [
+    "Luce: ombre dei colpi",
+    "Spari ed esplosioni proiettano ombre alle spalle."
+   ],
+   "tinta": [
+    "Luce: colpi forti",
+    "I colpi forti colorano la stanza per un attimo."
+   ],
+   "crepe": [
+    "Boss: la fine",
+    "Si aprono in crepe di luce e volano in pezzi."
+   ]
+  }
+ },
+ "japanese": {
+  "description": "All in one: living fog, enemy remains, a cockpit for the ship, free aim and light. Every part has its own switch. Damage and timing do not change. Keep it at the top of the list. github.com/Muramasa1982/Living-Zebes",
+  "options": {
+   "bordo": [
+    "Ship: computer",
+    "Cockpit, weather, statistics, bestiary and medals."
+   ],
+   "ambiente": [
+    "Ship: sounds",
+    "Rain on the glass, wind, thunder and the hum aboard."
+   ],
+   "nave": [
+    "Ship: outside",
+    "Magnetic field, smoke and trembling air below the ship."
+   ],
+   "sangue": [
+    "Remains: blood",
+    "Blood, bone and flesh. Off: clean remains."
+   ],
+   "resti": [
+    "Enemy remains",
+    "Pieces with real physics. Gone when you change room."
+   ],
+   "spari": [
+    "Enemies: shots",
+    "Their shots cast light and kick back."
+   ],
+   "nubi": [
+    "Enemies: clouds",
+    "Puffs and drops of acid and spores."
+   ],
+   "colpiti": [
+    "Enemies: hits",
+    "They give a pixel or two when you hit them."
+   ],
+   "vivi": [
+    "Enemies: living bodies",
+    "Weight, dust, trails and light for them too."
+   ],
+   "ferite": [
+    "Enemies: wounds",
+    "Their wounds show how much they have left."
+   ],
+   "peso": [
+    "Samus: weight",
+    "She leans as she runs, stops and lands. Looks only."
+   ],
+   "rinculo": [
+    "Samus: recoil",
+    "The cannon kicks back at every shot. Looks only."
+   ],
+   "lampo": [
+    "Samus: flash",
+    "The suit lights up in the colour of the shot."
+   ],
+   "calore": [
+    "Samus: heat",
+    "The cannon glows if you fire without rest."
+   ],
+   "allarme": [
+    "Samus: alarm",
+    "Low on energy, the suit sparks and smokes."
+   ],
+   "scia": [
+    "Samus: trail",
+    "A soft trail in somersaults, runs and falls."
+   ],
+   "luce": [
+    "Samus: light",
+    "The area, the charge and shots light the suit."
+   ],
+   "mira": [
+    "Samus: free aim",
+    "Aim all around. Choose the FREE AIM control style."
+   ],
+   "polvere": [
+    "Samus: dust",
+    "Dust on landing. Leave off with Pixel Particles."
+   ],
+   "pioggia": [
+    "World: living rain",
+    "Drops with weight and wind: they hit, splash and run."
+   ],
+   "nebbia": [
+    "World: living fog",
+    "Fog that parts as you pass, shoot or jump."
+   ],
+   "leggera": [
+    "World: light mist",
+    "Mist at half strength, if it hides too much."
+   ],
+   "atmosfera": [
+    "World: atmosphere",
+    "Mist, light rays and motes for every area."
+   ],
+   "profondita": [
+    "World: depth",
+    "Backgrounds in relief, with the shadows of rocks."
+   ],
+   "colore": [
+    "World: colours",
+    "A tint for each area, with sparks, spores and motes."
+   ],
+   "primopiano": [
+    "World: foreground",
+    "Rocks, trunks and pipes sweep close as you run."
+   ],
+   "riflessi": [
+    "World: reflections",
+    "Wet or polished floors mirror the scene."
+   ],
+   "lava": [
+    "World: living lava",
+    "Bright veins in lava and acid, with splashes."
+   ],
+   "bagliore": [
+    "Light: glow",
+    "Shots, visors, doors and lava bleed into the air."
+   ],
+   "ombre": [
+    "Light: shot shadows",
+    "Shots and blasts throw shadows behind things."
+   ],
+   "tinta": [
+    "Light: heavy hits",
+    "Heavy hits colour the room for a moment."
+   ],
+   "crepe": [
+    "Bosses: the end",
+    "They crack with light and fly to pieces."
+   ]
+  }
+ }
+}

@@ -1,0 +1,2 @@
+// A droplet of a drop that broke on the ground.
+{ "palette": [[0.8, 0.86, 1.0, 0.75]], "cooling": 16, "step": 6, "size": 1, "depth": "launched", "gravity": 0.1667, "drag": 0.985, "lit": true, "lit_by": ["room", "behind_front"], "strike": "gone" }

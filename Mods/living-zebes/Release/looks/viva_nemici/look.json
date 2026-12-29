@@ -1,0 +1,16 @@
+// The enemies, livelier to look at: each shot of theirs throws its own light about it and on whoever fired it, who gives with the
+// kick; acid hangs in clouds of its own colour; a hit is felt; and one that takes many hits shows how near its end it is.
+// Their own pixels as the display shows them, moved whole. Nothing of play is changed, nor could be from here.
+{
+  "of": "rooms",
+  "pens": {
+    "corpo": { "depth": "just_behind_player", "shader": "looks/viva_nemici/corpo.gdshader", "reads_beneath": true, "values": { "fires": [0], "clouds": [0], "feels": [0], "fails": [0], "weighs": [0] } },
+    "fronte": { "depth": "behind_tiles_in_front", "shader": "looks/viva_nemici/corpo.gdshader", "reads_beneath": true },
+    "acqua": { "depth": "in_front_of_room", "shader": "looks/viva_nemici/acqua.gdshader", "reads_beneath": true },
+    "scia": { "depth": "things", "shader": "looks/viva_nemici/scia.gdshader" },
+    "luce": { "depth": "just_behind_player", "shader": "looks/viva_nemici/luce.gdshader" },
+    "nube": { "depth": "launched", "shader": "looks/viva_nemici/nube.gdshader" },
+    "scarica": { "depth": "launched", "lit_by": [] }
+  },
+  "code": "looks/viva_nemici/nemici.luau"
+}

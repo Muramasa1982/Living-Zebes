@@ -1,0 +1,14 @@
+// Rain with a weight: it falls on the wind, breaks on what it truly meets (the ground, Samus, the enemies, the ship where the ship
+// is), is thrown up, runs down and drips. In place of the game's own rain, with its storm sky, its far rain and its lightning.
+{
+  "of": "rooms",
+  "rooms": ["rooms/crateria/landing_site.room"],
+  "pens": {
+    "fulmine": { "depth": "backdrop", "shader": "looks/viva_pioggia/fulmine.gdshader", "lit_by": [] },
+    "lontana": { "depth": "backdrop", "shader": "looks/viva_pioggia/lontana.gdshader", "lit_by": [] },
+    "cielo": { "depth": "mid_ground", "shader": "looks/viva_pioggia/cielo.gdshader", "reads_beneath": true },
+    "acqua": { "depth": "launched", "lit_by": ["room", "behind_front"] },
+    "gocce": { "depth": "overlay", "shader": "looks/viva_pioggia/gocce.gdshader", "lit_by": ["room", "behind_front"] }
+  },
+  "code": "looks/viva_pioggia/pioggia.luau"
+}

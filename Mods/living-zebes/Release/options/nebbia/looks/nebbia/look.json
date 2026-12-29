@@ -1,0 +1,16 @@
+// Mist that Samus, her shots, blasts and whatever moves part and stir as they go through it, and that closes slowly behind them: worked
+// out as a fluid is, over what the display shows (nebbia), and drawn in two banks,
+// one behind all that stands in the room and a thin one before it.
+{
+  "of": "rooms",
+  "display": { "effects_3d": true },
+  "pens": {
+    "dietro": { "depth": "tiles", "shader": "looks/nebbia/banco.gdshader", "covers": "view", "lit_by": ["room", "glows", "behind_front"], "values": { "seed": [0.0] } },
+    "davanti": { "depth": "in_front_of_things", "shader": "looks/nebbia/banco.gdshader", "covers": "view", "lit_by": ["room", "glows", "behind_front"], "values": { "seed": [1.0] } }
+  },
+  "passes": {
+    "nebbia": { "shader": "looks/nebbia/nebbia.gdshader", "width": 240, "height": 135, "covers": "view", "precise": true, "reads_solid": true },
+    "banchi": { "shader": "looks/nebbia/banchi.gdshader", "width": 432, "height": 243, "covers": "view", "precise": true, "reads": ["nebbia"] }
+  },
+  "code": "looks/nebbia/nebbia.luau"
+}

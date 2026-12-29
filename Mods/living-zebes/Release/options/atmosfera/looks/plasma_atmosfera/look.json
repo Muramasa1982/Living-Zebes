@@ -1,0 +1,11 @@
+// The air of each area: mist far off behind the room's tiles and near, over them, light falling through it, and what floats in it.
+{
+  "of": "rooms",
+  "display": { "effects_3d": true },
+  "pens": {
+    "lontano": { "depth": "backdrop", "shader": "looks/plasma_atmosfera/lontano.gdshader", "covers": "view", "values": { "strength": [1.0], "density": [0.0] } },
+    "vicino": { "depth": "overlay", "shader": "looks/plasma_atmosfera/vicino.gdshader", "covers": "view", "values": { "strength": [1.0], "density": [0.0], "shafts": [0.0], "calm": [0.0] } }
+  },
+  "passes": { "aria": { "shader": "looks/plasma_atmosfera/aria.gdshader", "width": 192, "height": 108, "covers": "view", "precise": true } },
+  "code": "looks/plasma_atmosfera/atmosfera.luau"
+}

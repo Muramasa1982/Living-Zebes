@@ -1,0 +1,2 @@
+// A drop of what an enemy is made of, or of the acid it spits: falls, and lies a moment where it lands.
+{ "palette": [[1.0, 1.0, 1.0, 1.0], [0.7, 0.7, 0.7, 1.0], [0.4, 0.4, 0.4, 1.0]], "cooling": 34, "step": 9, "size": 1, "depth": "launched", "gravity": 0.11, "drag": 0.98, "lit": false, "strike": "rest" }

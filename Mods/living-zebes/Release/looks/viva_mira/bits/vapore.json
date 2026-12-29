@@ -1,0 +1,2 @@
+// Steam let out by the cannon as it cools: jets out, slows, rises and thins.
+{ "palette": [[1.0, 1.0, 0.96, 0.85], [0.86, 0.88, 0.9, 0.65], [0.68, 0.71, 0.77, 0.38], [0.55, 0.58, 0.66, 0.0]], "cooling": 34, "size": 1, "depth": "launched", "gravity": -0.022, "drag": 0.91, "swell": 0.13, "lit": false, "strike": "pass" }

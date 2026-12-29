@@ -1,0 +1,13 @@
+// Samus's ship held up by its magnetic engines: the air bends under it without a rest, rings of the field go down to the ground,
+// smoke and grit are driven out along it; more as it comes down and as it leaves. Nothing of play is changed.
+{
+  "of": "rooms",
+  "rooms": ["rooms/crateria/landing_site.room"],
+  "pens": {
+    "piega": { "depth": "in_front_of_things", "shader": "looks/viva_nave/piega.gdshader", "reads_beneath": true },
+    "anello": { "depth": "just_behind_player", "shader": "looks/viva_nave/anello.gdshader", "lit_by": [] },
+    "vetro": { "depth": "just_behind_player", "shader": "looks/viva_nave/vetro.gdshader", "lit_by": [] },
+    "luce": { "depth": "just_behind_player", "lit_by": [] }
+  },
+  "code": "looks/viva_nave/nave.luau"
+}

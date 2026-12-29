@@ -1,0 +1,2 @@
+// Grit the field lifts off the ground, and lets go.
+{ "palette": [[0.75, 0.8, 0.86, 0.9], [0.5, 0.55, 0.62, 0.8], [0.35, 0.38, 0.45, 0.0]], "cooling": 70, "size": 1, "depth": "launched", "gravity": -0.004, "drag": 0.985, "strike": "pass" }

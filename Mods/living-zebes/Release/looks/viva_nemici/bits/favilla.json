@@ -1,0 +1,2 @@
+// A spark or an ember off a shot, in its own colour, rising as it cools.
+{ "palette": [[1.0, 1.0, 1.0, 1.0], [0.8, 0.8, 0.8, 1.0], [0.4, 0.4, 0.4, 1.0]], "cooling": 18, "step": 5, "size": 1, "depth": "launched", "gravity": -0.012, "drag": 0.95, "lit": false, "strike": "gone" }

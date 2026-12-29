@@ -1,0 +1,2 @@
+// A drop of lava thrown up, that falls back in.
+{ "palette": [[1.0, 0.95, 0.6, 1.0], [1.0, 0.62, 0.16, 1.0], [0.9, 0.26, 0.05, 1.0]], "cooling": 60, "step": 9, "size": 1, "depth": "in_front_of_room", "gravity": 0.06, "lit": false, "strike": "gone", "below": "liquid", "tail": 1 }

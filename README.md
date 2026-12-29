@@ -1,0 +1,83 @@
+# Living Zebes
+
+**A free mod for [Super Metroid: Rebirth](https://github.com/MrJackSpade/SuperMetroidDecomp).** It brings Zebes to life: fog that moves when you do, rain with weight, a ship that really flies, boss introductions and a new ending. Damage, timing and controls stay as they were.
+
+[![Buy me a coffee](https://img.shields.io/badge/☕_Buy_me_a_coffee-PayPal-0070ba?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.me/enzomerola)
+
+🇮🇹 [Leggi in italiano](README.it.md)
+
+![Zebes breaks apart](images/planet-breaks.jpg)
+
+## Why I made it
+
+Super Metroid was the first game my father ever gave me, together with my first Super Nintendo. I have loved it ever since. It is an exceptional game, and it made me fall for a whole genre: my two favourite games of all time are Super Metroid on the Super Nintendo and Castlevania: Symphony of the Night on the first PlayStation.
+
+This mod is my way of saying thank you. I did not want to change the game I grew up with. I wanted to go back to Zebes and find it as I had always imagined it, with the mist around Samus's legs, the rain on her ship and a planet that dies the way a world should.
+
+Days and nights of work and a great deal of trial and error went into it. Every scene was played, filmed, looked at and done again until it felt as if it had always been there.
+
+## If you enjoy it
+
+The mod is free and will stay free. Nothing is locked, and donating unlocks nothing.
+
+If it gave you a good evening, **the price of a coffee is already a lot to me**. It helps pay for the AI tools I worked with, which have a real monthly cost, and it gives me time to keep improving it.
+
+[![Buy me a coffee](https://img.shields.io/badge/☕_Buy_me_a_coffee-PayPal-0070ba?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.me/enzomerola)
+
+No coffee to spare? A star on this page or a word to a friend helps too.
+
+## What it adds
+
+| | |
+|---|---|
+| ![Flight to Zebes](images/flight-to-zebes.jpg) | ![Landing in the rain](images/landing.jpg) |
+| ![Ridley](images/boss-ridley.jpg) | ![Mother Brain](images/boss-mother-brain.jpg) |
+
+- **Living fog and rain** that react to Samus, wings, shots and doors
+- **A ship with weight** that banks, hovers and shudders, in flight and on landing
+- **A new end for Zebes**, plus the colony scenes and the flight to the planet
+- **Introductions for ten bosses** and a short opening film; any key skips them
+- **Free aim** through 360 degrees, with a laser sight
+- **A cockpit computer** with statistics, bestiary, 48 goals and an art book
+- **Enemy remains** with real physics, wounds that show, and light, reflections and depth all over the planet
+
+Every part has its own switch on the MODS page.
+
+**Languages:** English, Italian, French, Spanish and Brazilian Portuguese. The mod follows the language of the game. In Japanese it shows English.
+
+## Install
+
+Made for Rebirth **2.2.0-unstable.21**, with *3D EFFECTS* on.
+
+**The mod, from inside the game**
+
+1. Open **MODS**, go to **REPOSITORIES**, choose **ADD REPOSITORY** and type `Muramasa1982/Living-Zebes`.
+2. Install *Living Zebes*, switch it on and keep it at the top of the list.
+
+You can also download `Living-Zebes.zip` from [Releases](../../releases) and use **MODS > IMPORT**. Do not extract it.
+
+**The cinematics (Windows, optional)**
+
+The game's mods cannot reach its films, so these are a separate download.
+
+1. Close the game. Download `Living-Zebes-Cinematics.zip` from [Releases](../../releases).
+2. Extract it where `SuperMetroidRebirth.exe` is.
+3. Run `Install.bat`.
+
+They also add a 30 to 240 FPS choice in the graphics options. To remove them, delete the lines beginning with `Cinema=`, `Fluido=`, `Sipario=` and `Apertura=` from `override.cfg`.
+
+If the game slows down, switch off *Light: glow* first, then *World: depth*. The ending contains bright flashes.
+
+## What is not in here
+
+There is no ROM and no music, sound or picture taken from the game. The mod works on the copy you already have. The screenshots on this page show the game running with the mod.
+
+## Thanks
+
+To MrJackSpade and everyone behind Super Metroid: Rebirth, without whom none of this could exist. To the people who made Super Metroid in 1994. And to my father.
+
+I made this mod with the help of AI (Claude) for code, effects and translations.
+
+---
+
+Unofficial fan work, not affiliated with, endorsed or sponsored by Nintendo. Metroid and Super Metroid are trademarks of Nintendo. Donations support my work and my tools only; they are not a payment for the game or any part of it.

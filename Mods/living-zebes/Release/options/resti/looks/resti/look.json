@@ -1,0 +1,12 @@
+// What is left of the enemies: pieces of them, cut out of the pictures they were drawn in as they died, that fall, bounce, roll and lie
+// where they come to rest, and are moved by Samus's feet, by blasts and by shots, until she leaves the room. Nothing of play
+// is changed, nor could be from here.
+{
+  "of": "rooms",
+  "pens": {
+    "macchie": { "depth": "things" },
+    "pezzi": { "depth": "things", "shader": "looks/resti/pezzo.gdshader" },
+    "gocce": { "depth": "things" }
+  },
+  "code": "looks/resti/resti.luau"
+}
