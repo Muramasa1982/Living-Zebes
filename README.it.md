@@ -3,12 +3,15 @@
 **Una mod gratuita per [Super Metroid: Rebirth](https://github.com/MrJackSpade/SuperMetroidDecomp).** Dà vita a Zebes: nebbia che si muove con te, pioggia con un peso, un'astronave che vola davvero, presentazioni dei boss e un nuovo finale. Danni, tempi e comandi restano quelli di sempre.
 
 [![Offrimi un caffè](https://img.shields.io/badge/☕_Offrimi_un_caffè-PayPal-0070ba?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.me/enzomerola)
+[![Il gioco originale](https://img.shields.io/badge/Il_gioco_originale-Super_Metroid:_Rebirth-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MrJackSpade/SuperMetroidDecomp)
 
 🇬🇧 [Read in English](README.md)
 
 [![Guarda lo spot di 53 secondi](images/trailer.gif)](https://cdn.jsdelivr.net/gh/Muramasa1982/Living-Zebes@main/Downloads/Living-Zebes-Spot.mp4)
 
 **[Guarda lo spot con l'audio (53 secondi)](https://cdn.jsdelivr.net/gh/Muramasa1982/Living-Zebes@main/Downloads/Living-Zebes-Spot.mp4)**  |  [Novità](CHANGELOG.md)
+
+> **Prima serve il gioco.** Living Zebes è una mod per **[MrJackSpade/SuperMetroidDecomp](https://github.com/MrJackSpade/SuperMetroidDecomp)**, il progetto di [@MrJackSpade](https://github.com/MrJackSpade) che ha ricostruito Super Metroid da zero. Scarica il gioco [dalle sue release](https://github.com/MrJackSpade/SuperMetroidDecomp/releases) e lascia una stella anche lì: senza quel lavoro questa pagina non esisterebbe.
 
 ## Perché l'ho fatta
 
@@ -112,7 +115,7 @@ Non c'è nessuna ROM, e nessuna musica, suono o immagine presa dal gioco. La mod
 
 ## Grazie
 
-A MrJackSpade e a chi ha creato Super Metroid: Rebirth, senza i quali niente di questo esisterebbe. A chi ha fatto Super Metroid nel 1994. E a mio padre.
+A [@MrJackSpade](https://github.com/MrJackSpade) e a chi ha creato [Super Metroid: Rebirth](https://github.com/MrJackSpade/SuperMetroidDecomp), senza i quali niente di questo esisterebbe. A chi ha fatto Super Metroid nel 1994. E a mio padre.
 
 Ho realizzato questa mod con l'aiuto dell'intelligenza artificiale (Claude) per codice, effetti e traduzioni.
 

@@ -3,12 +3,15 @@
 **A free mod for [Super Metroid: Rebirth](https://github.com/MrJackSpade/SuperMetroidDecomp).** It brings Zebes to life: fog that moves when you do, rain with weight, a ship that really flies, boss introductions and a new ending. Damage, timing and controls stay as they were.
 
 [![Buy me a coffee](https://img.shields.io/badge/☕_Buy_me_a_coffee-PayPal-0070ba?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.me/enzomerola)
+[![The original game](https://img.shields.io/badge/The_original_game-Super_Metroid:_Rebirth-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MrJackSpade/SuperMetroidDecomp)
 
 🇮🇹 [Leggi in italiano](README.it.md)
 
 [![Watch the 53-second trailer](images/trailer.gif)](https://cdn.jsdelivr.net/gh/Muramasa1982/Living-Zebes@main/Downloads/Living-Zebes-Spot.mp4)
 
 **[Watch the trailer with sound (53 seconds)](https://cdn.jsdelivr.net/gh/Muramasa1982/Living-Zebes@main/Downloads/Living-Zebes-Spot.mp4)**  |  [What is new](CHANGELOG.md)
+
+> **You need the game first.** Living Zebes is a mod for **[MrJackSpade/SuperMetroidDecomp](https://github.com/MrJackSpade/SuperMetroidDecomp)**, the project by [@MrJackSpade](https://github.com/MrJackSpade) that rebuilt Super Metroid from scratch. Get the game [from its releases](https://github.com/MrJackSpade/SuperMetroidDecomp/releases), and leave a star there too: without that work this page would not exist.
 
 ## Why I made it
 
@@ -112,7 +115,7 @@ There is no ROM and no music, sound or picture taken from the game. The mod work
 
 ## Thanks
 
-To MrJackSpade and everyone behind Super Metroid: Rebirth, without whom none of this could exist. To the people who made Super Metroid in 1994. And to my father.
+To [@MrJackSpade](https://github.com/MrJackSpade) and everyone behind [Super Metroid: Rebirth](https://github.com/MrJackSpade/SuperMetroidDecomp), without whom none of this could exist. To the people who made Super Metroid in 1994. And to my father.
 
 I made this mod with the help of AI (Claude) for code, effects and translations.
 
