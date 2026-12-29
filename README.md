@@ -9,7 +9,7 @@
 
 [![Watch the 53-second trailer](images/trailer.gif)](https://youtu.be/_A5fDzpSWUU)
 
-**[Watch the trailer on YouTube (53 seconds)](https://youtu.be/_A5fDzpSWUU)**  |  [What is new](CHANGELOG.md)
+**[Watch the trailer on YouTube (53 seconds)](https://youtu.be/_A5fDzpSWUU)**  |  [What is new](CHANGELOG.md)  |  [Short video on TikTok](https://www.tiktok.com/@muramasa1982/video/7724856536647994646)
 
 > **You need the game first.** Living Zebes is a mod for **[MrJackSpade/SuperMetroidDecomp](https://github.com/MrJackSpade/SuperMetroidDecomp)**, the project by [@MrJackSpade](https://github.com/MrJackSpade) that rebuilt Super Metroid from scratch. Get the game [from its releases](https://github.com/MrJackSpade/SuperMetroidDecomp/releases), and leave a star there too: without that work this page would not exist.
 
