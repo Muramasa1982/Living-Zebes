@@ -93,7 +93,7 @@ Every part has its own switch on the MODS page.
 
 ## Install
 
-Tested on the stable release **Rebirth 2.2.6**. Keep *3D EFFECTS* on. Found a problem or have an idea? [Tell me here](../../issues/new/choose).
+**You need Rebirth 2.2.2 or newer:** with 2.1.8 the game may not start. Tested on the stable release **Rebirth 2.2.6**. Keep *3D EFFECTS* on. Found a problem or have an idea? [Tell me here](../../issues/new/choose).
 
 **The mod, from inside the game**
 
