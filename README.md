@@ -11,7 +11,7 @@
 
 **[Watch the trailer on YouTube (53 seconds)](https://youtu.be/_A5fDzpSWUU)**  |  [What is new](CHANGELOG.md)  |  [Short video on TikTok](https://www.tiktok.com/@muramasa1982/video/7724856536647994646)
 
-> **You need the game first.** Living Zebes is a mod for **[MrJackSpade/SuperMetroidDecomp](https://github.com/MrJackSpade/SuperMetroidDecomp)**, the project by [@MrJackSpade](https://github.com/MrJackSpade) that rebuilt Super Metroid from scratch. Get the game [from its releases](https://github.com/MrJackSpade/SuperMetroidDecomp/releases), and leave a star there too: without that work this page would not exist.
+> **You need the game first.** Living Zebes is a mod for **[MrJackSpade/SuperMetroidDecomp](https://github.com/MrJackSpade/SuperMetroidDecomp)**, the project by [@MrJackSpade](https://github.com/MrJackSpade) that rebuilt Super Metroid from scratch. Never installed it? [The guide below](#install) takes you step by step: first the game, then the mod. Leave a star on his page too: without that work this page would not exist.
 
 ## Why I made it
 
@@ -93,29 +93,62 @@ Every part has its own switch on the MODS page.
 
 ## Install
 
-**You need Rebirth 2.2.2 or newer:** with 2.1.8 the game may not start. Tested on the stable release **Rebirth 2.2.6**. Keep *3D EFFECTS* on. Found a problem or have an idea? [Tell me here](../../issues/new/choose).
+Three steps: **the game, the mod, and (if you want) the cinematics.** You need **Rebirth 2.2.2 or newer**: with 2.1.8 the game may not start. Tested on the stable release **Rebirth 2.2.6**.
 
-**The mod, from inside the game**
+### Step 1: the game
 
-1. Open **Mods > Repositories**, choose **Add** and type `Muramasa1982/Living-Zebes`.
-2. Go to **Mods > Browse**, open *Living Zebes* and install it.
-3. In **Mods > Installed**, switch it on and keep it at the top of the list.
+*Already playing Rebirth? Check that it is 2.2.2 or newer, then go to step 2.*
 
-You can also download [`Living-Zebes.zip`](../../raw/main/Downloads/Living-Zebes.zip) and choose **Import** in **Mods > Installed**. Do not extract it.
+You need your own copy of the game as a ROM file: **Super Metroid Japan/USA, NTSC, version 1.0** (`.smc` or `.sfc`, or a ZIP holding just that one). PAL (European) copies, other revisions and patched ROMs do not work. It is not included here and I cannot help you find one.
 
-**The cinematics (Windows, optional)**
+On Windows:
 
-The game's mods cannot reach its films, so these are a separate download.
+1. Open the [latest Rebirth release](https://github.com/MrJackSpade/SuperMetroidDecomp/releases/latest) and, under *Assets*, download `SuperMetroid-Rebirth-windows-x64.zip`.
+2. Extract the whole ZIP into a new folder of its own, for example `C:\Games\Super Metroid Rebirth`. Do not start the game from inside the ZIP.
+3. Start `SuperMetroidRebirth.exe` and choose your ROM.
+4. Wait for the bar to finish: the game is making its files from your ROM. This happens the first time, and sometimes after an update.
+5. Play for a moment, to be sure that the game works by itself. Then go to step 2.
 
-1. Close the game. Download [`Living-Zebes-Cinematics.zip`](../../raw/main/Downloads/Living-Zebes-Cinematics.zip).
-2. Extract it where `SuperMetroidRebirth.exe` is.
-3. Run `Install.bat`.
+On Linux, macOS or Android, follow [the game's own guide](https://github.com/MrJackSpade/SuperMetroidDecomp#how-to-set-up-and-play), then come back here.
+
+### Step 2: the mod
+
+The mod is installed **from inside the game**. You do not have to download or extract anything by hand.
+
+1. On the title screen, open **Mods**.
+2. Go to **Repositories**, choose **Add** and type `Muramasa1982/Living-Zebes`.
+3. Go to **Browse**, open *Living Zebes* and install it.
+4. Go to **Installed**, switch it on and keep it at the top of the list.
+5. In the game's graphics options, keep *3D EFFECTS* on.
+
+To update it later, open **Mods > Installed**.
+
+**Without going through Repositories:** download [`Living-Zebes.zip`](../../raw/main/Downloads/Living-Zebes.zip) and choose **Import** in **Mods > Installed**. Do not extract it.
+
+### Step 3: the cinematics (Windows, optional)
+
+These are the opening film, the boss introductions, the flight to Zebes, the new ending and the choice of 30 to 240 FPS. The game's mods cannot reach its films, so they are a separate download.
+
+1. Close the game.
+2. Download [`Living-Zebes-Cinematics.zip`](../../raw/main/Downloads/Living-Zebes-Cinematics.zip).
+3. Extract it into the folder where `SuperMetroidRebirth.exe` is. If Windows asks, replace the files.
+4. Run `Install.bat` in that same folder, then start the game as always.
 
 **F9 changes the frame rate**: 30, 60, 90, 120, 144, 165, 200 or 240 FPS. The value shows for a moment and is remembered. The speed of the game never changes.
 
 To remove the cinematics, delete the lines beginning with `Cinema=`, `Fluido=`, `Sipario=` and `Apertura=` from `override.cfg`.
 
-If the game slows down, switch off *Light: glow* first, then *World: depth*. The ending contains bright flashes.
+### If something goes wrong
+
+- **The game closes or does not start after installing the mod:** your Rebirth is probably older than 2.2.2. Update the game.
+- **"A Mod Stopped the Game: pens.crepe has no value named depth":** update the mod to 1.3.1 in **Mods > Installed**.
+- **The game does not accept your ROM:** it is not the Japan/USA 1.0 version, or it has been patched.
+- **The mod works but there are no cinematics:** `Install.bat` has to be in the same folder as `SuperMetroidRebirth.exe`.
+- **The game slows down:** switch off *Light: glow* first, then *World: depth*.
+
+Still stuck? [Write to me here](../../issues/new/choose) and tell me your Rebirth version, your system and what you see on screen.
+
+**The boss introductions and the ending contain bright flashes.**
 
 ## What is not in here
 
