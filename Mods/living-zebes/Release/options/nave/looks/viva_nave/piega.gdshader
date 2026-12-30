@@ -21,5 +21,9 @@ void fragment() {
     }
     vec2 one = SCREEN_PIXEL_SIZE / max(vec2(abs(dFdx(UV.x)), abs(dFdy(UV.y))) * size, vec2(0.0001));
     vec3 seen = beneath_at(SCREEN_UV + vec2(goes, sinks) * one, SCREEN_PIXEL_SIZE).rgb;
+    // Some telephones hand back an empty copy of the display: nothing true to lay again there, so nothing is laid.
+    if (!(max(seen.r, max(seen.g, seen.b)) > 0.0)) {
+        discard;
+    }
     COLOR = vec4(seen * (1.0 + 0.10 * near) + vec3(0.01, 0.03, 0.045) * near * min(field.x, 2.0), 1.0);
 }

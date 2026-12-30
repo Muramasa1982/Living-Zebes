@@ -20,5 +20,10 @@ void fragment() {
     if (goes == 0.0) {
         discard;
     }
-    COLOR = vec4(beneath_at(SCREEN_UV + vec2(goes * pixel.x / 26.0, 0.0) * SCREEN_PIXEL_SIZE, SCREEN_PIXEL_SIZE).rgb, 1.0);
+    vec3 seen = beneath_at(SCREEN_UV + vec2(goes * pixel.x / 26.0, 0.0) * SCREEN_PIXEL_SIZE, SCREEN_PIXEL_SIZE).rgb;
+    // Some telephones hand back an empty copy of the display: nothing true to lay again there, so nothing is laid.
+    if (!(max(seen.r, max(seen.g, seen.b)) > 0.0)) {
+        discard;
+    }
+    COLOR = vec4(seen, 1.0);
 }

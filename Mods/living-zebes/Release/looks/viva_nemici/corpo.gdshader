@@ -67,17 +67,24 @@ float torn(vec2 off, float reach, float opened, float seed) {
     float wide = min(3.4, reach * 0.3);
     float best = dot(off, off) <= (reach > 9.0 ? 1.3 : 0.5) ? 0.0 : NOT_ON_IT;
     float turn = dice(vec2(seed, 3.1)) * 6.283;
-    for (int i = 0; i < 3; i++) {
-        float r = float(i), angle = turn + r * 2.09 + (dice(vec2(seed, r + 5.7)) - 0.5) * 1.1;
+    // Each of its three tears, and after each the branch it splits off once on its way. One call for all: the drivers of some telephones
+    // lay out every call again and again, and give up on a shader that grows so.
+    for (int i = 0; i < 6; i++) {
+        bool branch = (i & 1) == 1;
+        float r = float(i / 2), angle = turn + r * 2.09 + (dice(vec2(seed, r + 5.7)) - 0.5) * 1.1;
         float far = reach * (0.6 + 0.4 * dice(vec2(seed, r + 9.2))), own = seed + r * 17.3;
-        best = min(best, tear(off, angle, far, own, wide));
-        if (reach > 7.0) {
-            // It splits once on its way.
+        vec2 start = vec2(0.0);
+        if (branch) {
             float from = far * 0.45, bent = bends(from, own, wide);
-            vec2 split = vec2(cos(angle) * from - sin(angle) * bent, sin(angle) * from + cos(angle) * bent);
-            float on = tear(off - split, angle + (dice(vec2(seed, r + 13.0)) > 0.5 ? 0.85 : -0.85), far * 0.42, own + 4.1, wide);
+            start = vec2(cos(angle) * from - sin(angle) * bent, sin(angle) * from + cos(angle) * bent);
+            angle += dice(vec2(seed, r + 13.0)) > 0.5 ? 0.85 : -0.85;
+            far *= 0.42;
+            own += 4.1;
+        }
+        if (!branch || reach > 7.0) {
+            float on = tear(off - start, angle, far, own, wide);
             if (on < NOT_ON_IT) {
-                best = min(best, 0.5 + on * 0.5);
+                best = min(best, branch ? 0.5 + on * 0.5 : on);
             }
         }
     }
@@ -85,9 +92,13 @@ float torn(vec2 off, float reach, float opened, float seed) {
 }
 
 float wounds(ivec2 pixel) {
-    vec2 at = vec2(pixel);
-    float seed = moved.z;
-    return min(min(torn(at - tear_1.xy, tear_1.z, tear_1.w, seed), torn(at - tear_2.xy, tear_2.z, tear_2.w, seed + 31.7)), min(torn(at - tear_3.xy, tear_3.z, tear_3.w, seed + 57.1), torn(at - tear_4.xy, tear_4.z, tear_4.w, seed + 83.9)));
+    float best = NOT_ON_IT;
+    for (int i = 0; i < 4; i++) {
+        vec4 one = i == 0 ? tear_1 : i == 1 ? tear_2 : i == 2 ? tear_3 : tear_4;
+        float seed = moved.z + (i == 0 ? 0.0 : i == 1 ? 31.7 : i == 2 ? 57.1 : 83.9);
+        best = min(best, torn(vec2(pixel) - one.xy, one.z, one.w, seed));
+    }
+    return best;
 }
 
 void fragment() {
@@ -102,8 +113,19 @@ void fragment() {
     bool rim = false;
     // Never on its outline.
     if (wound.a > 0.0 && body && its(TEXTURE, from + ivec2(1, 0), size) && its(TEXTURE, from - ivec2(1, 0), size) && its(TEXTURE, from + ivec2(0, 1), size) && its(TEXTURE, from - ivec2(0, 1), size)) {
-        deep = wounds(from);
-        rim = deep == NOT_ON_IT && min(min(wounds(from + ivec2(1, 0)), wounds(from - ivec2(1, 0))), min(wounds(from + ivec2(0, 1)), wounds(from - ivec2(0, 1)))) < NOT_ON_IT;
+        float beside = NOT_ON_IT;
+        for (int i = 0; i < 5; i++) {
+            if (deep == NOT_ON_IT) {
+                ivec2 to = i == 0 ? ivec2(0) : i == 1 ? ivec2(1, 0) : i == 2 ? ivec2(-1, 0) : i == 3 ? ivec2(0, 1) : ivec2(0, -1);
+                float here = wounds(from + to);
+                if (i == 0) {
+                    deep = here;
+                } else {
+                    beside = min(beside, here);
+                }
+            }
+        }
+        rim = deep == NOT_ON_IT && beside < NOT_ON_IT;
     }
     if (from == pixel && deep == NOT_ON_IT && !rim) {
         discard;
@@ -113,8 +135,9 @@ void fragment() {
             discard;
         }
         bool found = false;
-        for (int far = 1; far <= 6 && !found; far++) {
-            for (int turn = 0; turn < 4 && !found; turn++) {
+        for (int i = 0; i < 24; i++) {
+            if (!found) {
+                int turn = i % 4, far = 1 + i / 4;
                 ivec2 to = turn == 0 ? ivec2(1, 0) : turn == 1 ? ivec2(-1, 0) : turn == 2 ? ivec2(0, -1) : ivec2(0, 1);
                 if (!its(TEXTURE, pixel + to * far, size)) {
                     seen = pixel + to * far;
@@ -129,6 +152,21 @@ void fragment() {
     // One of the game's pixels is several of the display's.
     vec2 at = UV * vec2(size), one = SCREEN_PIXEL_SIZE / max(vec2(abs(dFdx(at.x)), abs(dFdy(at.y))), vec2(0.0001));
     vec3 shown = beneath_at(SCREEN_UV + (vec2(seen) + 0.5 - at) * one, SCREEN_PIXEL_SIZE).rgb;
+    // Some telephones hand back an empty copy of the display: nothing true to lay again there, so nothing is laid. An outline is
+    // black too, so what lies about it is asked as well.
+    if (!(max(shown.r, max(shown.g, shown.b)) > 0.0)) {
+        float about = 0.0;
+        for (int i = 0; i < 8; i++) {
+            float far = i < 4 ? 3.0 : 9.0;
+            int turn = i % 4;
+            vec2 to = turn == 0 ? vec2(far, 0.0) : turn == 1 ? vec2(-far, 0.0) : turn == 2 ? vec2(0.0, far) : vec2(0.0, -far);
+            vec3 there = beneath_at(SCREEN_UV + to * one, SCREEN_PIXEL_SIZE).rgb;
+            about = max(about, max(there.r, max(there.g, there.b)));
+        }
+        if (!(about > 0.0)) {
+            discard;
+        }
+    }
     if (rim) {
         shown *= 0.5;
     } else if (deep < NOT_ON_IT) {

@@ -103,6 +103,21 @@ void fragment() {
     // One of the game's pixels is several of the display's.
     vec2 at = UV * vec2(size), one = SCREEN_PIXEL_SIZE / max(vec2(abs(dFdx(at.x)), abs(dFdy(at.y))), vec2(0.0001));
     vec3 shown = beneath_at(SCREEN_UV + (vec2(seen) + 0.5 - at) * one, SCREEN_PIXEL_SIZE).rgb;
+    // Some telephones hand back an empty copy of the display: nothing true to lay again there, so nothing is laid. An outline is
+    // black too, so what lies about it is asked as well.
+    if (!(max(shown.r, max(shown.g, shown.b)) > 0.0)) {
+        float about = 0.0;
+        for (int i = 0; i < 8; i++) {
+            float far = i < 4 ? 3.0 : 9.0;
+            int turn = i % 4;
+            vec2 to = turn == 0 ? vec2(far, 0.0) : turn == 1 ? vec2(-far, 0.0) : turn == 2 ? vec2(0.0, far) : vec2(0.0, -far);
+            vec3 there = beneath_at(SCREEN_UV + to * one, SCREEN_PIXEL_SIZE).rgb;
+            about = max(about, max(there.r, max(there.g, there.b)));
+        }
+        if (!(about > 0.0)) {
+            discard;
+        }
+    }
     if (hers(TEXTURE, from, size)) {
         shown *= 1.0 - dimmed;
         if (shine.a > 0.0) {
