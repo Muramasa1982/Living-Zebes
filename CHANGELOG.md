@@ -1,5 +1,20 @@
 # What is new
 
+## 1.4.2 (30 December 2026)
+
+**Fixed**
+
+- **Android phones: the whole picture could stay black.** Four more effects (the glow, the reflections, the storm sky and the depth of the backgrounds) read the screen, and some phones hand them an empty copy of it. They now step aside there, and the game stays visible. Thanks to tiringa-user!
+
+**Tested** (on Linux)
+
+- With a simulated phone that returns an empty screen: black with 1.4.1, playable with this version (the ocean of Crateria and Kraid, on 2.2.7).
+- In the normal game, the same rooms look the same as before.
+- Also started on 2.2.1 and 2.3.0 unstable 6.
+- Not tested: a real phone. Please tell me how it goes.
+
+**To update: Mods > Installed.** On a computer nothing changes.
+
 ## 1.4.1 (30 December 2026)
 
 **Fixed**

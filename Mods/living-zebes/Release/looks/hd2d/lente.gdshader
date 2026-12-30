@@ -71,5 +71,9 @@ void fragment() {
         vec3 toned = blow * (light * 1.25);
         c = mix(c, toned, blow_at.w * 0.62) * (1.0 - blow_at.w * 0.40 * (1.0 - near)) + blow * near * blow_at.w * 0.20;
     }
+    // Some telephones hand back an empty copy of the display: nothing true to lay again there, so nothing is laid.
+    if (!(max(c.r, max(c.g, c.b)) > 0.0)) {
+        discard;
+    }
     COLOR = vec4(c, 1.0);
 }

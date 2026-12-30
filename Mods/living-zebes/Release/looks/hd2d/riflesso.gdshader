@@ -51,5 +51,10 @@ void fragment() {
     vec3 own = textureLod(beneath, SCREEN_UV + (p - at) * per, 0.0).rgb;
     vec3 seen = textureLod(beneath, SCREEN_UV + (over - at) * per, 0.0).rgb;
     float takes = 0.55 + 0.9 * max(own.r, max(own.g, own.b));
-    COLOR = vec4(textureLod(beneath, SCREEN_UV, 0.0).rgb + seen * (1.0 - own) * much * takes, 1.0);
+    vec3 c = textureLod(beneath, SCREEN_UV, 0.0).rgb + seen * (1.0 - own) * much * takes;
+    // Some telephones hand back an empty copy of the display: nothing true to lay again there, so nothing is laid.
+    if (!(max(c.r, max(c.g, c.b)) > 0.0)) {
+        discard;
+    }
+    COLOR = vec4(c, 1.0);
 }

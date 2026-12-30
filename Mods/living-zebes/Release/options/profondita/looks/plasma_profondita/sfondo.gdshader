@@ -85,5 +85,10 @@ void fragment() {
 
     // Further off is a little darker, so that the room stands out before it.
     c *= 0.9;
+    // Some telephones hand back an empty copy of the display: nothing true to lay again there, so nothing is laid.
+    vec3 here = max(c, textureLod(screen, SCREEN_UV, 0.0).rgb);
+    if (!(max(here.r, max(here.g, here.b)) > 0.0)) {
+        discard;
+    }
     COLOR = vec4(max(c, vec3(0.0)), 1.0);
 }
