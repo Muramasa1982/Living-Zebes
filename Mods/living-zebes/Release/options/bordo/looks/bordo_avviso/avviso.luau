@@ -2,6 +2,7 @@
 -- What the ship's computer has to tell as she plays, in from the left at the foot of the view, held a while and out again, one after
 -- another: an enemy met for the first time, a goal reached with its medal, a new plate of the art book.
 local THINGS = require("looks/bordo/raccolta.luau")
+local SAID = require("looks/bordo/inglese.luau").said
 local Avviso = {}
 
 local COMES, STAYS = 10, 130
@@ -32,14 +33,14 @@ function Avviso.draw(self: any)
 		self.since = self:updates()
 		return
 	end
-	local head, name, metal, path = self:words("bordo_nuovo"), what, nil, nil
+	local head, name, metal, path = SAID(self, "bordo_nuovo"), what, nil, nil
 	if kind == "meta" then
 		local one = THINGS.medals[tonumber(what)]
-		head, name, metal, path = self:words("bordo_raggiunto"), self:words("bordo_d" .. what), one[3], one[4]
+		head, name, metal, path = SAID(self, "bordo_raggiunto"), SAID(self, "bordo_d" .. what), one[3], one[4]
 	elseif kind == "tavola" then
-		head, name = self:words("bordo_nuovatav"), self:words("bordo_w" .. what)
+		head, name = SAID(self, "bordo_nuovatav"), SAID(self, "bordo_w" .. what)
 	elseif kind == "somma" then
-		head, name = self:words("bordo_gia"), what .. " " .. self:words("bordo_obtav")
+		head, name = SAID(self, "bordo_gia"), what .. " " .. SAID(self, "bordo_obtav")
 	end
 	local before = if metal ~= nil then 26 elseif kind == "tavola" then 24 else 0
 	local long = 8 * math.max(utf8.len(head) :: number, utf8.len(name) :: number) + 14 + before

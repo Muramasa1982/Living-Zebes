@@ -1,5 +1,7 @@
 {
  "mira_stile": "MIRA LIBRE",
  "mira_ferma": "QUIETA Y MIRA",
- "mira_levetta": "PALANCA MIRA"
+ "mira_levetta": "PALANCA MIRA",
+ "mapping_left_stick": "PALANCA IZQUIERDA",
+ "mapping_right_stick": "PALANCA DERECHA"
 }

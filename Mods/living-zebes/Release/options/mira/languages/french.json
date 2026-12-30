@@ -1,5 +1,7 @@
 {
  "mira_stile": "VISÉE LIBRE",
  "mira_ferma": "ARRÊT & VISÉE",
- "mira_levetta": "STICK DE VISÉE"
+ "mira_levetta": "STICK DE VISÉE",
+ "mapping_left_stick": "STICK GAUCHE",
+ "mapping_right_stick": "STICK DROIT"
 }

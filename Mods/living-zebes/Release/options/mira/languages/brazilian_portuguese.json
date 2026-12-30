@@ -1,5 +1,7 @@
 {
  "mira_stile": "MIRA LIVRE",
  "mira_ferma": "PARA E MIRA",
- "mira_levetta": "ALAVANCA MIRA"
+ "mira_levetta": "ALAVANCA MIRA",
+ "mapping_left_stick": "ALAVANCA ESQUERDA",
+ "mapping_right_stick": "ALAVANCA DIREITA"
 }

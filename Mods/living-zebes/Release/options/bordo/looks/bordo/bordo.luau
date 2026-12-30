@@ -2,6 +2,7 @@
 -- The inside of Samus's ship, seen from behind her seat: she works the keys, and on the glass before her stands the ship's navigation,
 -- which holds all its computer knows. Whole pixels and the game's own letters.
 local VOICES = require("looks/bordo/voci.luau")
+local SAID = require("looks/bordo/inglese.luau").said
 local THINGS = require("looks/bordo/raccolta.luau")
 local Animali = require("looks/bordo/animali.luau")
 local PLATES = require("looks/bordo/tavole.luau")
@@ -87,7 +88,7 @@ local function word(self: any, name: string): string
 	self.said = self.said or {}
 	local known = self.said[name]
 	if known == nil then
-		known = self:words("bordo_" .. name)
+		known = SAID(self, "bordo_" .. name)
 		self.said[name] = known
 	end
 	return known
@@ -1303,11 +1304,32 @@ local function cabin(self: any, vx: number, vy: number, vw: number, vh: number, 
 	self:pen("samus"):picture_part("looks/bordo/samus.png", mx - 60, vy + vh - HERS_H + 8 + breath + low, ((self.gaze_y + 1) * 5 + self.gaze_x + 2) * HERS_W, if down then HERS_H else 0, HERS_W, HERS_H)
 end
 
+-- How she leaves is said on every page, at rest, before a plate and in the dark of a narrow display, and stays there: a plate of its own
+-- that breathes.
+local function way_out(self: any, vx: number, vy: number, vw: number, vh: number)
+	-- In the console's own place, or in the corner of a display too narrow for the console.
+	local way, beat = parts(word(self, "esci"), " - "), self:updates() % 90
+	local long = 0
+	for _, one in way do
+		long = math.max(long, 8 * (utf8.len(one) :: number))
+	end
+	local ww = long + 10
+	local wx, wy = if vw > 380 then vx + vw // 2 + 139 - long // 2 - 5 else vx + vw - ww - 6, if vw > 380 then vy + 199 else vy + vh - 30
+	over(self, wx, wy, ww, 24, { 0.02, 0.10, 0.09 }, 0.92)
+	local edge = if beat < 45 then WARM else { 0.62, 0.47, 0.17 }
+	for _, e in { { wx, wy, ww, 1 }, { wx, wy + 23, ww, 1 }, { wx, wy, 1, 24 }, { wx + ww - 1, wy, 1, 24 } } do
+		over(self, e[1], e[2], e[3], e[4], edge, 1)
+	end
+	for i, one in way do
+		say(self, one, wx + ww // 2 - 4 * (utf8.len(one) :: number), wy + 4 + (i - 1) * 10, if i == 1 then WARM else { 1, 1, 1 })
+	end
+end
+
 -- What the desk's own displays say: the page above, the buttons below.
 local function captions(self: any, vx: number, vy: number, vw: number)
 	local mx = vx + vw // 2
 	if self.page == VIEW and self:updates() - self.turned > 420 then
-		-- Said once; then nothing stands between her and the land.
+		-- The rest is said once; then nothing else stands between her and the land.
 		return
 	end
 	if self.page ~= VIEW then
@@ -1339,7 +1361,6 @@ local function captions(self: any, vx: number, vy: number, vw: number)
 		local page = word(self, "pagina")
 		say(self, page, mx - 168 + (58 - 8 * (utf8.len(page) :: number)) // 2, vy + 213, TEXT)
 	end
-	two(word(self, if self.page == VIEW then "esci" else "vista"), mx + 110)
 end
 
 function Bordo.draw(self: any)
@@ -1402,6 +1423,9 @@ function Bordo.draw(self: any)
 	end
 	if black > 0 then
 		self:pen("buio"):rect(vx, vy, vw, vh, 0, 0, 0, math.clamp(black, 0, 1))
+	end
+	if inside and self.shut == nil and gone > OPENS - 14 then
+		way_out(self, vx, vy, vw, vh)
 	end
 	if share <= 0 or not inside then
 		if inside and cabined and self.page == VIEW and self.shut == nil then

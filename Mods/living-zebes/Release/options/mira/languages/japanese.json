@@ -1,5 +1,7 @@
 {
  "mira_stile": "FREE AIM",
  "mira_ferma": "STAND & AIM",
- "mira_levetta": "AIM STICK"
+ "mira_levetta": "AIM STICK",
+ "mapping_left_stick": "LEFT STICK",
+ "mapping_right_stick": "RIGHT STICK"
 }

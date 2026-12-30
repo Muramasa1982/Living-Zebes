@@ -3,6 +3,10 @@
 shader_type canvas_item;
 render_mode unshaded;
 #include "look:water_body"
+// The game calls its lava and acid thick_at and thin_at since 2.3.0, and lava_at and acid_at before: read under the newer names, so one
+// file serves every version.
+#define lava_at thick_at
+#define acid_at thin_at
 #include "look:hot_liquid"
 
 uniform float specie = 0.0;
@@ -63,7 +67,7 @@ void fragment() {
 	vec3 onda = faccia(px.x);
 	if (specie > 0.5) {
 		float alzata = round(onda.r);
-		vec4 fatto = specie < 1.5 ? lava_at(posto, SCREEN_UV, tela, per, alzata) : acid_at(posto, SCREEN_UV, tela, per, alzata);
+		vec4 fatto = specie < 1.5 ? thick_at(posto, SCREEN_UV, tela, per, alzata) : thin_at(posto, SCREEN_UV, tela, per, alzata);
 		if (fatto.a <= 0.0) {
 			discard;
 		}

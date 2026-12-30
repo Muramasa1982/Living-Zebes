@@ -96,7 +96,7 @@ The closer the camera gets, the more the drawing gains: finer pixels, more shape
 
 Every part has its own switch on the MODS page.
 
-**Languages:** English, Italian, French, Spanish and Brazilian Portuguese. The mod follows the language of the game. In Japanese it shows English.
+**Languages:** English, Italian, French, Spanish and Brazilian Portuguese. The mod follows the language of the game. In Japanese it shows English; in German most texts are still in English.
 
 ## Install
 

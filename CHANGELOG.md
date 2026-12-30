@@ -1,5 +1,28 @@
 # What is new
 
+## 1.4.1 (30 December 2026)
+
+**Fixed**
+
+- **German: the mod stopped the game as soon as play began.** Its words in German were missing. They are there now (the bestiary's stories are still in English), and a missing word can no longer stop the game in any language.
+- **Free Aim: opening the Mapping page stopped the game** (*"has no words named mapping_left_stick"*). It now opens in all seven languages. Thanks to butterbot!
+- **Living liquids on Rebirth 2.3.0 unstable: the update failed** (*"No matching function found for: lava_at"*). The game gave its lava and acid new names there, and the mod now knows both. No stable version from 2.2.0 on had this problem. Thanks to matthewbilous6923!
+- **Leaving the ship was hard to find.** One press of Jump now takes Samus out from any page, and *JUMP - EXIT* always stays on the screen. The view outside is now one page to the left of the first. Thanks to daftcruz!
+- **Android phones:** a lighter shader for the enemies' wounds, which closed the game with Vulkan, and no more black squares where the phone cannot read the screen. I have no such phone, so please tell me how it goes. Thanks to tiringa-user!
+
+**Tested** (on Linux, with this very version)
+
+- Acid, lava, the ocean of Crateria, and going in and out of the ship: on Rebirth 2.2.1, 2.2.2, 2.2.3, 2.2.4, 2.2.5, 2.2.6, **2.2.7** and 2.3.0 unstable 6.
+- The Mapping page with *FREE AIM* in all seven languages, with *Ship: computer* on and off, on 2.2.7.
+- The title's demos and *TAS SYNC* on 2.2.2 and 2.2.7.
+- Not tested: a real phone, a real controller, touch controls, Windows.
+
+**Good to know**
+
+- On 2.3.0 unstable the ship's computer does not open yet: the game changed how the ship works there. You can save and leave as always.
+
+**To update: Mods > Installed**, or import the new mod zip. The cinematics are the same as in 1.4.
+
 ## 1.4 (30 December 2026)
 
 **New**

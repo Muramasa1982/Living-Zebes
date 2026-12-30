@@ -96,7 +96,7 @@ Più la scena si avvicina, più il disegno guadagna: punti più fini, più forma
 
 Ogni parte si accende e si spegne nella pagina MOD.
 
-**Lingue:** italiano, inglese, francese, spagnolo e portoghese brasiliano. La mod segue la lingua del gioco. In giapponese mostra l'inglese.
+**Lingue:** italiano, inglese, francese, spagnolo e portoghese brasiliano. La mod segue la lingua del gioco. In giapponese mostra l'inglese; in tedesco quasi tutti i testi sono ancora in inglese.
 
 ## Installazione
 

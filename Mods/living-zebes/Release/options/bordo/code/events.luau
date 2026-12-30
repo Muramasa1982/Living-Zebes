@@ -25,7 +25,7 @@ local known_shots, alive = {}, {}
 local had: { [string]: number } = {}
 local last_x, last_y = nil, nil
 -- The screen: open since when, page, row, and how long a way has been held.
-local open, page, row, held, done, leaving, sheet, was_firing = nil, 1, 1, 0, false, nil, 0, true
+local open, page, row, held, done, leaving, sheet, was_firing, was_asking = nil, 1, 1, 0, false, nil, 0, true, true
 local picks: { [number]: number } = {}
 local calm, dying = 0, false
 local beside = false
@@ -448,10 +448,14 @@ local function browse(room, player)
 	local firing = player:holds("attack") or player:holds("cancel")
 	local shot = firing and not was_firing
 	was_firing = firing
+	-- By what is held too, whichever way of playing answers it: keys, a controller, a finger on the glass.
+	local asks = player:holds("jump") or player:holds("confirm")
+	local leaves = asks and not was_asking or player:pressed("jump") or player:pressed("confirm")
+	was_asking = asks
 	if age > OPENS then
-		if page == VIEW and (shot or player:pressed("left") or player:pressed("right") or player:pressed("up") or player:pressed("down") or player:pressed("menu_left") or player:pressed("menu_right")) then
+		if page == VIEW and not leaves and (shot or player:pressed("left") or player:pressed("right") or player:pressed("up") or player:pressed("down") or player:pressed("menu_left") or player:pressed("menu_right")) then
 			-- The screen comes back.
-			page, sheet = 1, 0
+			page, sheet = if player:pressed("left") or player:pressed("menu_left") then PAGES else 1, 0
 			room:play_sound("samus_menu_cursor")
 			room:shows("bordo vedi " .. page .. " " .. row .. " " .. sheet .. " " .. (picks[page] or 1), 0, 0)
 			return
@@ -461,19 +465,18 @@ local function browse(room, player)
 			sheet, moved = 1 - sheet, true
 		elseif shot and page == 1 then
 			page, sheet, moved = (picks[1] or 1) + 1, 0, true
-		elseif page ~= VIEW and (player:pressed("jump") or player:pressed("confirm")) then
-			-- First the screen is put away, and the land is before her; then, asked again, she goes.
-			page, sheet, moved = VIEW, 0, true
-		elseif (player:pressed("jump") or player:pressed("confirm")) then
+		elseif leaves then
+			-- One press, from wherever she is, and she goes: what lets her out is never a thing to be found.
 			room:play_sound("samus_menu_confirm")
 			room:shows("bordo chiudi", 0, 0)
 			leaving = CLOSES
 			return
 		end
 		if (player:pressed("right") or player:pressed("menu_right")) then
-			page, moved, sheet = page % PAGES + 1, true, 0
+			-- Before the first page and past the last the screen is put away, and the land is before her.
+			page, moved, sheet = if page == PAGES then VIEW else page + 1, true, 0
 		elseif (player:pressed("left") or player:pressed("menu_left")) then
-			page, moved, sheet = (page - 2) % PAGES + 1, true, 0
+			page, moved, sheet = if page == 1 then VIEW else page - 1, true, 0
 		end
 		local way = if player:holds("down") then 1 elseif player:holds("up") then -1 else 0
 		held = if way == 0 then 0 else held + 1
@@ -529,7 +532,9 @@ function Events.step(room)
 		end
 		if file == "objects/gunship.json" then
 			local phase = tostring(thing:phase())
-			if phase == "ask_to_save" and not done then
+			-- Where the game no longer lets its hatch be held (2.3.0, not yet out), the computer rests, and the ship does as it always did.
+			local holds = (thing :: any).set_phase ~= nil
+			if phase == "ask_to_save" and not done and holds then
 				if open == nil then
 					open, held, page, sheet = updates, 0, 1, 0
 					keep(room)
