@@ -68,7 +68,8 @@ function Calore.gives_off(look: any, x: number, y: number, way_x: number, way_y:
 				local hard = if bursts then 1.3 + look:random() * 1.3 else 0.1 + look:random() * 0.3
 				-- Out of both sides at once, and then only rising off it.
 				if bursts or on_x * side < 0 or on_x == 0 then
-					look:throw("vapore", x - on_x * back - on_y * side * 3, y - on_y * back + on_x * side * 3, -on_y * side * hard + (look:random() - 0.5) * 0.5,
+					local face = look:room():liquid_surface()
+					look:throw(if face ~= nil and y > face then "bolla" else "vapore", x - on_x * back - on_y * side * 3, y - on_y * back + on_x * side * 3, -on_y * side * hard + (look:random() - 0.5) * 0.5,
 						on_x * side * hard - (if bursts then 0.1 else 0.25), { life = 22 + look:random_below(20), size = if bursts then 1 + look:random_below(2) else 1 })
 				end
 			end

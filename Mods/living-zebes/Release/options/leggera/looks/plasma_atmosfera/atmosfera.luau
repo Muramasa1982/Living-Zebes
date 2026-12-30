@@ -62,7 +62,7 @@ function Atmosfera.draw(self: any)
 	give(self, near, "n", "density", air.near * own)
 	give(self, near, "n", "shafts", air.shafts)
 	give(self, self:pass("aria"), "a", "lean", air.lean)
-	give(self, self:pass("aria"), "a", "wavers", air.wavers)
+	give(self, self:pass("aria"), "a", "wavers", if air.wavers == 1 and self:room():liquid_surface() == nil then 0 else air.wavers)
 	give(self, self:pass("aria"), "a", "from_below", air.from_below)
 	give(self, near, "n", "calm", calm)
 	give(self, self:pass("aria"), "a", "calm", calm)
@@ -82,6 +82,12 @@ function Atmosfera.step(self: any)
 	local x = between(self, math.max(view.x, 0), math.min(view.x + view.width, room:width()))
 	local y = between(self, math.max(view.y, 0), math.min(view.y + view.height, room:height()))
 	local kind = air.mote
+	local face = room:liquid_surface()
+	if face ~= nil and y > face then
+		kind = "plancton"
+	elseif kind == "plancton" then
+		kind = "polvere"
+	end
 	if kind == "cenere" then
 		self:throw(kind, x, y, between(self, -0.22, 0.22), between(self, 0.06, 0.24), { life = 150 + self:random_below(90), sway = between(self, 1, 3) })
 	elseif kind == "plancton" then

@@ -5,7 +5,7 @@ local Vivi = {}
 
 local FLASH, LASTS, FILLS = 7, 9, 9
 -- What is no beast: it neither gives nor breathes.
-local STIFF = { "shutter", "kamer", "platform", "chozo", "corpse", "zebetite", "eye_door", "face_block", "spark", "boulder", "shaktool", "glass", "turret", "cannon", "kzan", "hibashi", "waffle", "nail", "rinka", "dead_", "powamp", "fune", "namihe", "polyp", "magdollite" }
+local STIFF = { "phantoon", "covern", "rinka", "polyp", "fune", "namihe", "atomic", "reflec", "shutter", "kamer", "platform", "chozo", "corpse", "zebetite", "eye_door", "face_block", "spark", "boulder", "shaktool", "glass", "turret", "cannon", "kzan", "hibashi", "waffle", "nail", "rinka", "dead_", "powamp", "fune", "namihe", "polyp", "magdollite" }
 -- And what goes on walls and ceilings: its feet are not always under it.
 local CLINGS = { "zoomer", "zeela", "sova", "geruta", "viola", "yard", "sciser", "zero", "owtch", "oum", "wall_pirate", "ninja", "stoke", "sbug", "metroid" }
 -- Each area's light: its colour, how strong, and which way it comes from, as on her suit.
@@ -55,7 +55,8 @@ end
 
 -- Dust from under its feet, of the ground's own colour.
 local function dust(self: any, x: number, y: number, wide: number, hard: number)
-	if self:shows("reduced_motion") then
+	local face = self:room():liquid_surface()
+	if self:shows("reduced_motion") or (face ~= nil and y > face + 2) then
 		return
 	end
 	local ground = self:room():colours_at(math.floor(x), math.floor(y + 3))[1]

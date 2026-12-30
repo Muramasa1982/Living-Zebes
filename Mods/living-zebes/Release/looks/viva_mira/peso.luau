@@ -44,7 +44,8 @@ function Peso.step(look: any)
 			if look.stops.hard >= 3 and age < 9 and age % 2 == 1 and not look:shows("reduced_motion") then
 				-- Her feet scrape the ground: a little of its dust.
 				local body = player:body()
-				look:throw("striscio", body.x + body.width / 2 + facing * (4 + look:random() * 7), body.y + body.height - 1, facing * (0.5 + look:random() * 0.9), -0.15 - look:random() * 0.35, { life = 14 + look:random_below(12) })
+				local face = look:room():liquid_surface()
+				look:throw(if face ~= nil and body.y + body.height > face + 2 then "bolla" else "striscio", body.x + body.width / 2 + facing * (4 + look:random() * 7), body.y + body.height - 1, facing * (0.5 + look:random() * 0.9), -0.15 - look:random() * 0.35, { life = 14 + look:random_below(12) })
 			end
 			look.leans_to = if age < 9 then -look.stops.hard elseif age < 12 then -1 else 0
 		end

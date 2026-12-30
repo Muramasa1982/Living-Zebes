@@ -6,6 +6,8 @@ local Hd = {}
 local COLOURS: { { number } } = {
 	{ 1, 0.84, 0.42 }, { 0.40, 0.72, 1 }, { 0.78, 0.44, 1 }, { 0.95, 0.95, 0.40 }, { 0.36, 1, 0.48 }, { 1, 0.60, 0.26 },
 	{ 0.46, 1, 0.56 }, { 1, 0.56, 0.22 }, { 1, 0.74, 0.44 }, { 1, 0.5, 0.3 }, { 1, 0.66, 0.30 },
+	-- And the enemies' own, by code/luci.luau: a ghost's blue flame, a flame, lava, green, cyan, red, pale.
+	{ 0.24, 0.62, 1 }, { 1, 0.70, 0.30 }, { 1, 0.42, 0.12 }, { 0.32, 1, 0.46 }, { 0.32, 0.94, 1 }, { 1, 0.24, 0.16 }, { 0.78, 0.94, 0.90 },
 }
 -- How a blow of each colours the room: how strongly, for how many updates and how far its own light reaches; and the light where it burst:
 -- how far it reaches, for how many updates, how strong.
@@ -29,6 +31,9 @@ local AIRS: { [string]: Air } = {
 local FASTER, APART = 1.5, 400
 local IN_FRONT = { ["bosses/spore_spawn.json"] = true, ["bosses/botwoon.json"] = true }
 local ENDS = 11
+-- The colour a boss comes apart in, where it is not fire: Phantoon is a ghost, and goes in the cold light of its own flames.
+local GHOST = 12
+local COLD = { colours = { { red = 0.92, green = 0.98, blue = 1 }, { red = 0.36, green = 0.74, blue = 1 }, { red = 0.10, green = 0.30, blue = 0.86 }, { red = 0.05, green = 0.10, blue = 0.36 } } }
 local ENDED: { [string]: boolean } = {}
 for _, name in { "kraid", "phantoon", "draygon", "ridley", "spore_spawn", "botwoon", "crocomire", "bomb_torizo", "golden_torizo", "mother_brain" } do
 	ENDED["bosses/" .. name .. ".json"] = true
@@ -43,8 +48,11 @@ local CUES: { [string]: { any } } = {}
 for i = 1, #COLOURS do
 	CUES["hd s " .. i .. " 0"] = { "s", i, 0.60, 135 }
 	CUES["hd s " .. i .. " 1"] = { "s", i, 0.80, 175 }
-	CUES["hd f " .. i] = { "f", i }
-	CUES["hd c " .. i] = { "c", i }
+	CUES["hd s " .. i .. " 2"] = { "s", i, 0.26, 80 }
+	if BLOWS[i] ~= nil then
+		CUES["hd f " .. i] = { "f", i }
+		CUES["hd c " .. i] = { "c", i }
+	end
 end
 
 local function dice(n: number): number
@@ -124,6 +132,7 @@ end
 
 -- One that goes at once, without a while of dying.
 function Hd.on_enemy_died(self: any, x: number, y: number, death: any)
+	self.ghost = tostring(death.definition) == "bosses/phantoon.json"
 	if self.dying == nil and ENDED[tostring(death.definition)] then
 		self.dying = { x = x, y = y, over = true }
 	end
@@ -144,7 +153,23 @@ function Hd.draw_liquid(self: any, liquid: any)
 end
 
 -- A boss's end: it cracks as it dies, and flies apart as it goes.
+-- What flies off one as it goes: embers, or off a ghost cold sparks that sink slowly.
+local function ember(self: any, x: number, y: number, vx: number, vy: number, how: any)
+	if self.ghost then
+		how.colours = COLD.colours
+		vx, vy = vx * 0.6, vy * 0.6
+	end
+	self:throw("tizzone", x, y, vx, vy, how)
+end
+
 local function dying(self: any)
+	if self.dying ~= nil and not self.dying.over then
+		for _, enemy in self:room():enemies() do
+			if enemy:definition() == "bosses/phantoon.json" then
+				self.ghost = true
+			end
+		end
+	end
 	local on = parts(self).cracks
 	local told = self.dying
 	if told ~= nil and not told.over then
@@ -152,7 +177,7 @@ local function dying(self: any)
 		-- What is left lying of one cools.
 		self.run = if self.dies < 1000 then math.min((self.run or 0) + 1 / 130, 1) else math.max((self.run or 0) - 1 / 120, 0)
 		if on and self.dies < 1000 and self:random() < 0.25 + self.run * 0.5 then
-			self:throw("tizzone", told.x + (self:random() - 0.5) * 60, told.y + (self:random() - 0.5) * 60, (self:random() - 0.5) * 2.4, -0.6 - self:random() * 1.8, { size = 1, life = 34 + self:random_below(24) })
+			ember(self, told.x + (self:random() - 0.5) * 60, told.y + (self:random() - 0.5) * 60, (self:random() - 0.5) * 2.4, -0.6 - self:random() * 1.8, { size = 1, life = 34 + self:random_below(24) })
 		end
 	elseif told ~= nil then
 		-- Gone.
@@ -160,12 +185,15 @@ local function dying(self: any)
 		if on then
 			for _ = 1, 70 do
 				local way, fast = self:random() * math.pi * 2, 0.8 + self:random() * 3.4
-				self:throw("tizzone", told.x + (self:random() - 0.5) * 70, told.y + (self:random() - 0.5) * 70, math.cos(way) * fast, math.sin(way) * fast - 1, { life = 60 + self:random_below(70), size = if self:random() < 0.35 then 3 else 2 })
+				ember(self, told.x + (self:random() - 0.5) * 70, told.y + (self:random() - 0.5) * 70, math.cos(way) * fast, math.sin(way) * fast - 1, { life = 60 + self:random_below(70), size = if self:random() < 0.35 then 3 else 2 })
 			end
 			self.bursts = self.bursts or {}
 			local how = BLOWS[ENDS]
-			table.insert(self.bursts, { x = told.x, y = told.y, colour = COLOURS[ENDS], reach = how[4], life = how[5], strong = how[6], age = 0 })
+			table.insert(self.bursts, { x = told.x, y = told.y, colour = COLOURS[if self.ghost then GHOST else ENDS], reach = how[4], life = how[5], strong = how[6], age = 0 })
 			blow(self, ENDS, told.x, told.y)
+			if self.ghost and self.blow ~= nil then
+				self.blow.colour = COLOURS[GHOST]
+			end
 		end
 	end
 end
@@ -264,7 +292,8 @@ function Hd.step(self: any)
 	if on.colour > 0 and not calm and air.often > 0 and self:random() < air.often then
 		local x, y = view.x + self:random() * view.width, view.y + self:random() * view.height
 		-- Only in the room's own air.
-		if x > 0 and x < room:width() and y > 0 and y < room:height() and not room:solid_at(x, y) then
+		local face = room:liquid_surface()
+		if x > 0 and x < room:width() and y > 0 and y < room:height() and not room:solid_at(x, y) and (face == nil or y < face) then
 			if air.mote == "scintilla" then
 				self:throw(air.mote, x, y, (self:random() - 0.5) * 0.4, -0.15 - self:random() * 0.35, { life = 80 + self:random_below(80), sway = 1 + self:random() * 3 })
 			else
@@ -358,14 +387,22 @@ local function cracks(self: any)
 			local pen = if IN_FRONT[kind] then front else back
 			for i, picture in enemy:pictures() do
 				if picture:solidity() > 0.2 then
-					pen:tint(1, 0.78, 0.36, picture:solidity())
+					if self.ghost then
+						pen:tint(0.42, 0.80, 1, picture:solidity())
+					else
+						pen:tint(1, 0.78, 0.36, picture:solidity())
+					end
 					pen:carry("run", run, i * 1.7, picture:x(), picture:y())
 					pen:picture_seen(picture)
 				end
 			end
 		end
 	end
-	back:light(self.dying.x, self.dying.y, 90 + 60 * run, 0.9 * run, 1, 0.6, 0.25, { air = true })
+	if self.ghost then
+		back:light(self.dying.x, self.dying.y, 90 + 60 * run, 0.9 * run, 0.30, 0.66, 1, { air = true })
+	else
+		back:light(self.dying.x, self.dying.y, 90 + 60 * run, 0.9 * run, 1, 0.6, 0.25, { air = true })
+	end
 end
 
 function Hd.draw(self: any)

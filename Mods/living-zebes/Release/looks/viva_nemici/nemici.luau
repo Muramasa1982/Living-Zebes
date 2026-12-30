@@ -7,7 +7,17 @@ local VIVI = require("looks/viva_nemici/vivi.luau")
 local Nemici = {}
 
 local FLASH, KICK, FELT = 9, 10, 6
-local LEAST_KICK = { laser = 2, fire = 2, acid = 2, spore = 1, bomb = 3, wave = 1, stone = 1 }
+local LEAST_KICK = { laser = 2, fire = 2, soul = 1, acid = 2, goo = 1, spore = 1, bomb = 3, wave = 1, stone = 1 }
+-- What the wounds of each let out, by what it is made of (corpi.luau): the blood it bleeds in its remains, chips of stone, sparks, embers,
+-- or off a ghost a cold breath; and the colour its tears are lit in from within.
+local INSIDE: { [string]: { any } } = {
+	carne = { "drops", { 0.78, 0.05, 0.06 }, { 1, 0.20, 0.12 } }, molle = { "drops", { 0.78, 0.05, 0.06 }, { 1, 0.24, 0.18 } }, pesce = { "drops", { 0.78, 0.05, 0.06 }, { 1, 0.20, 0.12 } },
+	guscio = { "drops", { 0.80, 0.34, 0.12 }, { 1, 0.42, 0.14 } }, corazza = { "drops", { 0.80, 0.34, 0.12 }, { 1, 0.42, 0.14 } }, spinoso = { "drops", { 0.70, 0.22, 0.16 }, { 1, 0.32, 0.18 } },
+	insetto = { "drops", { 0.66, 0.80, 0.14 }, { 0.80, 1, 0.24 } }, alato = { "drops", { 0.74, 0.92, 0.18 }, { 0.80, 1, 0.24 } }, gelatina = { "drops", { 0.40, 0.90, 0.48 }, { 0.50, 1, 0.58 } },
+	pianta = { "drops", { 0.52, 0.78, 0.22 }, { 0.62, 0.94, 0.28 } }, nocciolo = { "drops", { 0.52, 0.78, 0.22 }, { 0.74, 0.96, 0.30 } }, pirata = { "drops", { 0.62, 0.05, 0.12 }, { 1, 0.20, 0.16 } },
+	corazzato = { "sparks", { 0.62, 0.05, 0.12 }, { 1, 0.42, 0.14 } }, macchina = { "arcs", { 1, 0.8, 0.4 }, { 1, 0.50, 0.14 } }, roccia = { "chips", { 0.66, 0.62, 0.56 }, { 1, 0.50, 0.14 } },
+	fuoco = { "embers", { 1, 0.52, 0.10 }, { 1, 0.62, 0.16 } }, spettro = { "breath", { 0.40, 0.72, 1 }, { 0.36, 0.74, 1 } }, nulla = { "none", { 0.6, 0.6, 0.6 }, { 0.6, 0.6, 0.6 } },
+}
 local PUFFS = 90
 -- The ones that stand in front of the player.
 local IN_FRONT = { ["bosses/spore_spawn.json"] = true, ["bosses/botwoon.json"] = true, ["enemies/face_block.json"] = true, ["enemies/skultera.json"] = true, ["enemies/shaktool.json"] = true, ["enemies/mochtroid.json"] = true, ["enemies/beetom.json"] = true }
@@ -39,7 +49,7 @@ local function kept(self: any, enemy: any): any
 	self.kept = self.kept or {}
 	local of = self.kept[enemy]
 	if of == nil then
-		of = { made = BODIES[enemy:definition()] or { "flesh", { 1, 0.3, 0.2 }, { 0.6, 0.2, 0.15 }, false }, wounds = 0, told = -99, shake = 0, opens = 0, crooked = self:random_below(200) }
+		of = { made = BODIES[enemy:definition()] or { "nulla", { 1, 0.3, 0.2 }, { 0.6, 0.2, 0.15 }, false }, wounds = 0, told = -99, shake = 0, opens = 0, crooked = self:random_below(200) }
 		self.kept[enemy] = of
 	end
 	return of
@@ -80,9 +90,43 @@ local function fired(self: any, shot: any)
 	end
 end
 
--- A shot is over: acid bursts into a cloud, fire into embers, a laser into sparks.
+-- Whether a place lies under the room's liquid: nothing smokes, burns on or drifts as a cloud there.
+local function under(self: any, y: number): boolean
+	local face = self:room():liquid_surface()
+	return face ~= nil and y > face
+end
+
+-- What would smoke or glow in the air goes up as bubbles in the water.
+local function bubbles(self: any, x: number, y: number, count: number)
+	for _ = 1, count do
+		self:throw("bolla", x + (self:random() - 0.5) * 8, y + (self:random() - 0.5) * 6, (self:random() - 0.5) * 0.3, -0.25 - self:random() * 0.3, { life = 24 + self:random_below(26) })
+	end
+end
+
+-- A shot is over: acid bursts into a cloud, fire into embers, a laser into sparks, a ghost's flame into a cold breath, spittle into drops.
 local function over(self: any, shot: any)
 	local x, y = shot.x, shot.y
+	if under(self, y) then
+		if shot.kind ~= "stone" and shot.kind ~= "goo" and (on(self, "clouds") or on(self, "fires")) then
+			bubbles(self, x, y, 5)
+		end
+		return
+	end
+	if shot.kind == "goo" then
+		if on(self, "clouds") then
+			for _ = 1, 3 do
+				self:throw("goccia", x, y, (self:random() - 0.5) * 1.2, -0.2 - self:random() * 0.6, { colours = shades({ shot.colour[1] * 0.7, shot.colour[2] * 0.7, shot.colour[3] * 0.7 }), life = 12 + self:random_below(12) })
+			end
+		end
+		return
+	elseif shot.kind == "soul" then
+		if on(self, "fires") then
+			for _ = 1, 3 do
+				puff(self, x + (self:random() - 0.5) * 6, y - 2, (self:random() - 0.5) * 0.25, -0.25 - self:random() * 0.3, 5 + self:random() * 4, 26 + self:random_below(18), { 0.30, 0.62, 1 })
+			end
+		end
+		return
+	end
 	if (shot.kind == "acid" or shot.kind == "spore") and on(self, "clouds") then
 		for _ = 1, 7 do
 			local way = self:random() * math.pi * 2
@@ -166,20 +210,46 @@ local function bleeds(self: any, enemy: any, of: any)
 	end
 	of.next = math.floor(often * (0.6 + self:random() * 0.8))
 	local x, y = body.x + body.width * (0.2 + 0.6 * self:random()), body.y + body.height * (0.25 + 0.5 * self:random())
-	local made, boss = of.made[1], of.made[4]
-	if made == "flesh" then
+	local inside, boss = INSIDE[of.made[1]] or INSIDE.nulla, of.made[4]
+	local how = inside[1]
+	local wet = under(self, y)
+	if how == "none" then
+		return
+	elseif how == "breath" then
+		for _ = 1, of.wounds do
+			puff(self, x, y, (self:random() - 0.5) * 0.3, -0.2 - self:random() * 0.25, 5 + self:random() * 5, 34 + self:random_below(24), inside[2])
+		end
+		return
+	elseif how == "chips" then
+		for _ = 1, 2 + of.wounds do
+			self:throw("goccia", x, y, (self:random() - 0.5) * 1.4, -0.3 - self:random() * 0.8, { colours = shades({ inside[2][1] * 0.75, inside[2][2] * 0.75, inside[2][3] * 0.75 }), life = 30 + self:random_below(20), size = if self:random() < 0.3 then 2 else 1 })
+		end
+		return
+	elseif how == "embers" then
+		if wet then
+			bubbles(self, x, y, 2)
+			return
+		end
+		for _ = 1, 1 + of.wounds * 2 do
+			self:throw("favilla", x, y, (self:random() - 0.5) * 0.8, -0.3 - self:random() * 0.5, { colours = shades(inside[2]), life = 14 + self:random_below(16) })
+		end
+		return
+	elseif how == "drops" then
 		for _ = 1, of.wounds + (if boss then 2 else 0) do
-			self:throw("goccia", x, y, (self:random() - 0.5) * 0.9, -0.2 - self:random() * 0.7, { colours = shades(of.made[2]), life = 26 + self:random_below(16), size = if boss and self:random() < 0.4 then 2 else 1 })
+			self:throw("goccia", x, y, (self:random() - 0.5) * 0.9, -0.2 - self:random() * 0.7, { colours = shades({ inside[2][1] * 0.8, inside[2][2] * 0.8, inside[2][3] * 0.8 }), life = 26 + self:random_below(16), size = if boss and self:random() < 0.4 then 2 else 1 })
 		end
 	else
 		for _ = 1, 2 + of.wounds * 2 do
 			self:throw("scheggia", x, y, (self:random() - 0.5) * 2.4, -0.3 - self:random() * 1.4, { life = 10 + self:random_below(12) })
 		end
-		if made == "machine" then
+		if how == "arcs" then
 			of.arc = { x = x, y = y, age = 0 }
 		end
 	end
-	if of.wounds == 2 and (made ~= "flesh" or boss) then
+	-- Only what is burnt within smokes: a machine, or armour; and in the water it lets out bubbles.
+	if wet and how ~= "drops" then
+		bubbles(self, x, y, 2)
+	elseif of.wounds == 2 and (how == "arcs" or how == "sparks") then
 		self:throw("fumo", x, body.y + body.height * 0.2, (self:random() - 0.5) * 0.3, -0.3 - self:random() * 0.2)
 	end
 end
@@ -258,7 +328,11 @@ function Nemici.step(self: any)
 			flying[id] = shot
 			shot.age += 1
 			local dx, dy = shot.x - shot.px, shot.y - shot.py
-			if shot.kind == "acid" and on(self, "clouds") then
+			if under(self, shot.y) then
+				if (shot.kind == "fire" or shot.kind == "laser" or shot.kind == "bomb") and on(self, "fires") and shot.age % 5 == 1 then
+					bubbles(self, shot.x - dx, shot.y - dy, 1)
+				end
+			elseif shot.kind == "acid" and on(self, "clouds") then
 				if shot.age % 4 == 1 then
 					puff(self, shot.x - dx, shot.y - dy, dx * 0.12 + (self:random() - 0.5) * 0.2, dy * 0.12 - 0.05, 5 + self:random() * 4, 26 + self:random_below(16), shot.colour)
 				end
@@ -339,7 +413,7 @@ function Nemici.draw(self: any)
 			end
 			local opens = if on(self, "fails") then of.opens else 0
 			if reads and (goes ~= 0 or sinks ~= 0 or leans ~= 0 or opens > 0.03) then
-				local c = if of.made[4] or of.made[1] ~= "flesh" then { 1, 0.42, 0.1 } else of.made[2]
+				local c = (INSIDE[of.made[1]] or INSIDE.nulla)[3]
 				local beats = if soft then 0.8 else 0.7 + 0.3 * math.sin(self:updates() * 0.14 + of.crooked)
 				local largest = nil
 				for _, picture in pictures do
@@ -412,8 +486,8 @@ function Nemici.draw(self: any)
 	end
 	if on(self, "fires") then
 		for _, shot in self.shots or {} do
-			if shot.kind ~= "stone" and shot.kind ~= "wave" then
-				local strong = if shot.kind == "acid" or shot.kind == "spore" then 0.35 else 0.8
+			if shot.kind ~= "stone" and shot.kind ~= "wave" and shot.kind ~= "goo" and shot.kind ~= "spore" then
+				local strong = if shot.kind == "acid" then 0.22 else 0.8
 				scarica:light(shot.x, shot.y, if shot.kind == "bomb" then 70 else 44, strong * (if shot.age < 4 then 1.4 else 1), shot.colour[1], shot.colour[2], shot.colour[3], { air = true })
 			end
 		end

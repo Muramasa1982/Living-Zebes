@@ -53,6 +53,12 @@ Left, the game as it is. Right, the same scene with the mod. Watch the line move
 
 ![Living fog: before and after](images/fog.jpg)
 
+**Living water, acid and lava (new in 1.4)**
+
+<img src="images/slide-liquids.gif" alt="The ocean of Crateria: waves and lightning, with a sliding line" width="100%">
+
+![Living water: before and after](images/liquids.jpg)
+
 **Enemies, light and mist**
 
 <img src="images/slide-enemies.gif" alt="Enemies, light and mist, with a sliding line" width="100%">
@@ -80,6 +86,7 @@ The closer the camera gets, the more the drawing gains: finer pixels, more shape
 ![The end of Zebes (spoiler): before and after](images/ending.jpg)
 
 - **Living fog and rain** that react to Samus, wings, shots and doors
+- **Water, acid and lava with real waves** that spread, bounce off the rock and settle, and lightning that branches through the sea
 - **A ship with weight** that banks, hovers and shudders, in flight and on landing
 - **A new end for Zebes**, plus the colony scenes and the flight to the planet
 - **Introductions for ten bosses** and a short opening film; any key skips them
@@ -93,7 +100,7 @@ Every part has its own switch on the MODS page.
 
 ## Install
 
-Three steps: **the game, the mod, and (if you want) the cinematics.** You need **Rebirth 2.2.2 or newer**: with 2.1.8 the game may not start. Tested on the stable release **Rebirth 2.2.6**.
+Three steps: **the game, the mod, and (if you want) the cinematics.** You need **Rebirth 2.2.2 or newer**: with 2.1.8 the game may not start. Tested on the stable release **Rebirth 2.2.7**.
 
 ### Step 1: the game
 
@@ -141,7 +148,7 @@ To remove the cinematics, delete the lines beginning with `Cinema=`, `Fluido=`, 
 ### If something goes wrong
 
 - **The game closes or does not start after installing the mod:** your Rebirth is probably older than 2.2.2. Update the game.
-- **"A Mod Stopped the Game: pens.crepe has no value named depth":** update the mod to 1.3.1 in **Mods > Installed**.
+- **"A Mod Stopped the Game: pens.crepe has no value named depth":** update the mod to 1.3.1 or newer in **Mods > Installed**.
 - **The game does not accept your ROM:** it is not the Japan/USA 1.0 version, or it has been patched.
 - **The mod works but there are no cinematics:** `Install.bat` has to be in the same folder as `SuperMetroidRebirth.exe`.
 - **The game slows down:** switch off *Light: glow* first, then *World: depth*.

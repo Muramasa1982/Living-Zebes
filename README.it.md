@@ -53,6 +53,12 @@ A sinistra il gioco com'è, a destra la stessa scena con la mod. Guarda la linea
 
 ![La nebbia viva: prima e dopo](images/fog.jpg)
 
+**Acqua, acido e lava vivi (novità della 1.4)**
+
+<img src="images/slide-liquids.gif" alt="L'oceano di Crateria: onde e fulmini, con la linea che si muove" width="100%">
+
+![Acqua viva: prima e dopo](images/liquids.jpg)
+
 **Nemici, luci e foschia**
 
 <img src="images/slide-enemies.gif" alt="Nemici, luci e foschia, con la linea che si muove" width="100%">
@@ -80,6 +86,7 @@ Più la scena si avvicina, più il disegno guadagna: punti più fini, più forma
 ![La fine di Zebes (spoiler): prima e dopo](images/ending.jpg)
 
 - **Nebbia e pioggia vive**, che reagiscono a Samus, ali, spari e porte
+- **Acqua, acido e lava con onde vere**, che si allargano, rimbalzano sulla roccia e si calmano, e fulmini che si ramificano nel mare
 - **Un'astronave con un peso**, che si piega, galleggia e trema, in volo e quando atterra
 - **Una nuova fine per Zebes**, le scene della colonia e il volo verso il pianeta
 - **La presentazione di dieci boss** e un breve filmato d'apertura; un tasto qualunque li salta
@@ -93,7 +100,7 @@ Ogni parte si accende e si spegne nella pagina MOD.
 
 ## Installazione
 
-Tre passi: **il gioco, la mod e (se vuoi) i filmati.** Serve **Rebirth 2.2.2 o più recente**: con la 2.1.8 il gioco può non avviarsi. Provata sulla versione stabile **Rebirth 2.2.6**.
+Tre passi: **il gioco, la mod e (se vuoi) i filmati.** Serve **Rebirth 2.2.2 o più recente**: con la 2.1.8 il gioco può non avviarsi. Provata sulla versione stabile **Rebirth 2.2.7**.
 
 ### Passo 1: il gioco
 
@@ -141,7 +148,7 @@ Per togliere i filmati, cancella da `override.cfg` le righe che cominciano con `
 ### Se qualcosa non va
 
 - **Il gioco si chiude o non parte dopo aver installato la mod:** probabilmente il tuo Rebirth è più vecchio della 2.2.2. Aggiorna il gioco.
-- **"A Mod Stopped the Game: pens.crepe has no value named depth":** aggiorna la mod alla 1.3.1 in **Mod > Installate**.
+- **"A Mod Stopped the Game: pens.crepe has no value named depth":** aggiorna la mod alla 1.3.1 o più recente in **Mod > Installate**.
 - **Il gioco non accetta la ROM:** non è la versione 1.0 Giappone/USA, oppure è stata modificata.
 - **La mod funziona ma i filmati non ci sono:** `Install.bat` deve stare nella stessa cartella di `SuperMetroidRebirth.exe`.
 - **Il gioco rallenta:** spegni prima *Luce: bagliore*, poi *Mondo: profondità*.

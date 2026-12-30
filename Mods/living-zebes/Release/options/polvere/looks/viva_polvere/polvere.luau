@@ -2,7 +2,9 @@
 local Polvere = {}
 
 local function puff(look: any, x: number, y: number, count: number, across: number, up: number)
-	if look:shows("reduced_motion") then
+	local face = look:room():liquid_surface()
+	-- In the water no dust rises.
+	if look:shows("reduced_motion") or (face ~= nil and y > face + 4) then
 		return
 	end
 	local ground = look:room():colours_at(math.floor(x), math.floor(y))[1] or { red = 0.5, green = 0.5, blue = 0.5 }

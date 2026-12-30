@@ -110,6 +110,10 @@
     "World: reflections",
     "Wet or polished floors mirror the scene."
    ],
+   "onde": [
+    "World: living liquids",
+    "Water, acid and lava make real waves. Lightning strikes the sea."
+   ],
    "lava": [
     "World: living lava",
     "Bright veins in lava and acid, with splashes."
@@ -242,6 +246,10 @@
    "riflessi": [
     "Monde : reflets",
     "Les sols lisses ou mouillés reflètent la scène."
+   ],
+   "onde": [
+    "Monde : liquides vivants",
+    "Eau, acide et lave font de vraies vagues. La foudre frappe la mer."
    ],
    "lava": [
     "Monde : lave vivante",
@@ -376,6 +384,10 @@
     "Mundo: reflejos",
     "Los suelos pulidos o mojados reflejan la escena."
    ],
+   "onde": [
+    "Mundo: líquidos vivos",
+    "Agua, ácido y lava hacen olas de verdad. Caen rayos en el mar."
+   ],
    "lava": [
     "Mundo: lava viva",
     "Vetas de luz en la lava y el ácido, con salpicaduras."
@@ -508,6 +520,10 @@
    "riflessi": [
     "Mundo: reflexos",
     "Pisos polidos ou molhados refletem a cena."
+   ],
+   "onde": [
+    "Mundo: líquidos vivos",
+    "Água, ácido e lava fazem ondas de verdade. Raios caem no mar."
    ],
    "lava": [
     "Mundo: lava viva",
@@ -642,6 +658,10 @@
     "Mondo: riflessi",
     "I pavimenti lucidi o bagnati riflettono la scena."
    ],
+   "onde": [
+    "Mondo: liquidi vivi",
+    "Acqua, acido e lava fanno onde vere. Sul mare, fulmini nell'acqua."
+   ],
    "lava": [
     "Mondo: lava viva",
     "Vene luminose nella lava e nell'acido, con schizzi."
@@ -774,6 +794,10 @@
    "riflessi": [
     "World: reflections",
     "Wet or polished floors mirror the scene."
+   ],
+   "onde": [
+    "World: living liquids",
+    "Water, acid and lava make real waves. Lightning strikes the sea."
    ],
    "lava": [
     "World: living lava",

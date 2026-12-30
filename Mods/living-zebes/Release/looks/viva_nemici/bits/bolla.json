@@ -1,0 +1,2 @@
+// A bubble let out in the water: it rises, quickens and is gone at the rock or the surface.
+{ "palette": [[0.80, 0.95, 1.0, 0.75], [0.62, 0.86, 1.0, 0.55], [0.5, 0.76, 0.95, 0.0]], "cooling": 46, "size": 1, "depth": "launched", "gravity": -0.014, "drag": 0.96, "lit": true, "strike": "gone", "lit_by": ["room", "behind_front"] }

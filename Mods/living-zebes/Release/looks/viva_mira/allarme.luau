@@ -47,7 +47,10 @@ function Allarme.step(look: any)
 	end
 	if ail >= 2 and look:updates() % (if ail == 3 then 11 else 23) == 0 then
 		local back = if look:room():player():facing() == "right" then 0.1 else 0.9
-		look:throw("fumo", body.x + body.width * back + (look:random() - 0.5) * 4, body.y + body.height * 0.25, (look:random() - 0.5) * 0.2, -0.35 - look:random() * 0.2)
+		-- In the water nothing smokes: what burns in it goes up as bubbles.
+		local face = look:room():liquid_surface()
+		local kind = if face ~= nil and body.y + body.height * 0.25 > face then "bolla" else "fumo"
+		look:throw(kind, body.x + body.width * back + (look:random() - 0.5) * 4, body.y + body.height * 0.25, (look:random() - 0.5) * 0.2, -0.35 - look:random() * 0.2)
 	end
 end
 

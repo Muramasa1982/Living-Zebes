@@ -1,5 +1,29 @@
 # What is new
 
+## 1.4 (30 December 2026)
+
+**New**
+
+- **Living liquids.** Water, acid and lava now have a surface that really moves. Jump in, climb out, shoot or let an enemy cross it: the wave spreads, bounces off the rock and settles.
+- **Lightning over the ocean of Crateria.** It strikes the sea, branches through the water and lights it from within. It is only a sight: it never harms Samus, and it never falls in caves.
+- Both are one switch on the MODS page: *World: living liquids*. The game's own settings for reduced motion and softer flashes are respected.
+
+**Fixed: every light and every wound now fits what it comes from**
+
+- **Phantoon's flames give a cold blue light.** They cast an orange one, as if they were ordinary fire. His end is blue too.
+- Each enemy shot has its own light: fire is warm, energy keeps its own colour, and stones, thorns, claws and slime no longer glow at all.
+- Enemies are hurt according to what they are made of: flesh bleeds, shell and stone chip, machines spark, fire throws embers, ghosts leave cold mist.
+- Under water there are bubbles instead of smoke, dust and embers.
+- Plankton stays in the water, dust and ash in the air.
+
+Timing, damage and difficulty are the same as ever.
+
+**Tested**
+
+- 255 rooms on **Rebirth 2.2.6**, and fights with Kraid, Phantoon, Draygon, Ridley, Crocomire, Botwoon, Spore Spawn and the Torizos, the usual scenes on the new stable **2.2.7**, and the title's demos and *TAS SYNC* on 2.2.2, 2.2.3, 2.2.6 and 2.2.7 (on Linux).
+
+**To update: Mods > Installed**, or download the new mod zip. The new cinematics zip only adds the translated name of the new switch.
+
 ## 1.3.1 (29 December 2026)
 
 **Fixed**

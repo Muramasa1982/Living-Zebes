@@ -1,6 +1,7 @@
 --!strict
 -- What the light over the room (looks/hd2d) cannot see for itself: where shots shine and in what colour, where a strong one struck, and
 -- which boss is coming apart. It only looks on: nothing of play follows from it.
+local LIGHTS = require("code/luci.luau")
 local Hd = {}
 
 -- Each shot's colour by its place among the look's (COLOURS there), by the first of these its hit is of.
@@ -58,7 +59,13 @@ function Hd.step(room: any)
 			end
 			there[shot] = known
 		else
-			room:shows("hd s 10 0", x, y)
+			-- An enemy's shines as what it is, and a stone or a thorn does not; where one meets a liquid it is told as a weight.
+			local light = LIGHTS[tostring(shot:shown_timeline())]
+			if light ~= nil then
+				room:shows(if light[2] == 2 then "hd s " .. light[1] .. " 0" else "hd s " .. light[1] .. " 2", x, y)
+			else
+				room:shows("hd p", x, y)
+			end
 		end
 	end
 	local ended = {}

@@ -1,0 +1,16 @@
+// The room's liquid as a body with a weight: Samus, the enemies, shots and blasts push its face about, and the waves run, turn back
+// from the rock and die away, each liquid by its own thickness. Over the open water of Crateria lightning strikes now and then, and
+// spreads through the water. Presentation alone: the liquid's true level, what it slows and what it hurts are the game's.
+{
+  "of": "rooms",
+  "display": { "effects_3d": true },
+  "pens": {
+    "lampo": { "depth": "mid_ground", "shader": "looks/onde/folgore.gdshader", "lit_by": [] },
+    "liquido": { "depth": "liquid", "shader": "looks/onde/liquido.gdshader", "reads_beneath": true, "reads_solid": true },
+    "rami": { "depth": "overlay", "shader": "looks/onde/folgore.gdshader", "lit_by": [] }
+  },
+  "passes": {
+    "onda": { "shader": "looks/onde/onda.gdshader", "width": 2048, "height": 1, "covers": "room", "precise": true, "reads_solid": true, "rounds": 1 }
+  },
+  "code": "looks/onde/onde.luau"
+}
